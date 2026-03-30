@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 情商健身房 App ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-pink: #FFB6C1;
+            --primary-blue: #87CEFA;
+            --primary-green: #98FB98;
+            --bg-color: #FFF0F5;
+            --text-main: #5C4B51;
+            --card-bg: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'PingFang SC', sans-serif; }
+
+        body {
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 模拟手机容器 */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 800px;
+            background: var(--bg-color);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 8px solid #fff;
+        }
+
+        /* 顶部导航条（用于显示返回按钮等） */
+        .top-bar {
+            height: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            font-weight: bold;
+            color: var(--text-main);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+        .back-btn {
+            display: none;
+            cursor: pointer;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: #FF69B4;
+        }
+
+        /* 页面视图区 */
+        .page-view {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 90px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+            background: var(--bg-color);
+        }
+        .page-view.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* 底部导航栏 */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            box-shadow: 0 -5px 20px rgba(255, 182, 193, 0.2);
+            z-index: 100;
+            transition: transform 0.3s;
+        }
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            color: #b0a8ab;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .nav-item.active { color: #FF69B4; font-weight: bold; transform: translateY(-3px); }
+        .nav-icon { font-size: 1.4rem; }
+
+        /* 公用组件样式 */
+        .card { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(255,182,193,0.15); margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-main); }
+        input, select, textarea { width: 100%; padding: 12px; border: 2px solid #FFE4E1; border-radius: 12px; outline: none; background: #FFFAFA; }
+        textarea { height: 80px; resize: none; }
+        .btn { background: var(--primary-pink); color: white; border: none; padding: 15px; width: 100%; border-radius: 15px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 5px 15px rgba(255,182,193,0.4); }
+        .btn:active { transform: scale(0.98); }
+
+        /* 报告页特殊样式 */
+        .score-circle { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#FF69B4 78%, #eee 0); display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; position: relative; }
+        .score-circle::after { content: "78分"; position: absolute; width: 80px; height: 80px; background: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; color: #FF69B4; }
+        .dim-item { margin-bottom: 12px; }
+        .dim-label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+        .dim-bar-bg { height: 8px; background: #eee; border-radius: 5px; }
+        .dim-bar-fill { height: 100%; border-radius: 5px; }
+
+        /* 沙盘聊天室样式 */
+        .chat-area { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; height: 350px; overflow-y: auto; padding-right: 5px;}
+        .bubble { max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 0.95rem; line-height: 1.4; }
+        .bubble.npc { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .bubble.user { background: var(--primary-blue); color: white; align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 2px 8px rgba(135,206,250,0.3); }
+        .hp-box { background: #fff; border: 2px dashed #FF6B6B; border-radius: 15px; padding: 15px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    
+    <div class="top-bar">
+        <div class="back-btn" id="btn-back" onclick="goBack()">❮ 返回</div>
+        <span id="top-title">情商急救箱</span>
+    </div>
+
+    <div id="view-diagnosis-form" class="page-view active">
+        <div class="card">
+            <div class="form-group"><label>👥 对方身份</label><select><option>同事 (平级协作)</option></select></div>
+            <div class="form-group"><label>💥 对方第一句话</label><textarea>气死我了！客户临下班又改需求，今晚又要熬夜加班了！</textarea></div>
+            <div class="form-group"><label>💬 你准备发的回复</label><textarea>哎呀正常，现在哪个客户不奇葩。赶紧弄完回家吧。</textarea></div>
+            <button class="btn" onclick="navigateTo('view-report', '体检报告')">提交诊断 📊</button>
+        </div>
+    </div>
+
+    <div id="view-sandbox-config" class="page-view" style="background: #F0F8FF;">
+        <div class="card">
+            <div class="form-group"><label>👥 对手身份与关系</label><select><option>直属领导 (向上管理)</option><option>室友 (边界冲突)</option></select></div>
+            <div class="form-group"><label>🎬 场景描述</label><textarea>微信私聊，老板深夜甩锅...</textarea></div>
+            <div class="form-group"><label>😈 初始情绪设定</label><select><option>极度愤怒</option><option>阴阳怪气</option></select></div>
+            <button class="btn" style="background: var(--primary-blue);" onclick="navigateTo('view-sandbox-chat', '正在交锋...')">生成关卡，进入交锋 ⚔️</button>
+        </div>
+    </div>
+
+    <div id="view-sandbox-chat" class="page-view" style="background: #F0F8FF;">
+        <div class="hp-box">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 0.9rem; color: #555;">
+                <span>👿 老板情绪状态</span><span id="hp-text" style="color: #FF6B6B;">极度愤怒 (20%)</span>
+            </div>
+            <div style="height: 12px; background: #eee; border-radius: 10px; margin-top: 8px; overflow: hidden;">
+                <div id="hp-bar" style="height: 100%; width: 20%; background: #FF6B6B; transition: 0.5s;"></div>
+            </div>
+        </div>
+
+        <div class="chat-area" id="sandbox-chat">
+            <div class="bubble npc">这么简单的数据你都能算错？明天早上开会我要用，今晚必须弄出来！💢</div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <input type="text" id="sandbox-input" placeholder="输入神回复..." style="flex: 1; border-radius: 20px; padding: 10px 15px;">
+            <button class="btn" style="width: auto; padding: 0 20px; border-radius: 20px; background: var(--primary-blue);" onclick="sendSandboxMsg()">发送</button>
+        </div>
+        <button class="btn" style="background: #DDA0DD;" onclick="navigateTo('view-report', '体检报告')">中止对话，强制结算 📋</button>
+    </div>
+
+    <div id="view-report" class="page-view" style="background: #FFFAFA;">
+        <div class="card" style="border: 2px dashed #FFB6C1;">
+            <h3 style="text-align: center; margin-bottom: 20px;">本次情商综合得分</h3>
+            <div class="score-circle"></div>
+            
+            <div class="dim-item">
+                <div class="dim-label"><span>自我认知</span><span>85分</span></div>
+                <div class="dim-bar-bg"><div class="dim-bar-fill" style="width: 85%; background: #98FB98;"></div></div>
+            </div>
+            <div class="dim-item">
+                <div class="dim-label"><span>自我管理</span><span>70分</span></div>
+                <div class="dim-bar-bg"><div class="dim-bar-fill" style="width: 70%; background: #FFD700;"></div></div>
+            </div>
+            <div class="dim-item">
+                <div class="dim-label"><span>社会认知</span><span>80分</span></div>
+                <div class="dim-bar-bg"><div class="dim-bar-fill" style="width: 80%; background: #87CEFA;"></div></div>
+            </div>
+            <div class="dim-item">
+                <div class="dim-label"><span>关系管理</span><span>75分</span></div>
+                <div class="dim-bar-bg"><div class="dim-bar-fill" style="width: 75%; background: #FFA07A;"></div></div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #666; margin: 15px 0 10px;"><strong>🩺 考官点评：</strong>察觉了对方情绪，但急于给方案，显得有些说教或顶撞。</p>
+            <p style="font-size: 0.9rem; color: #458B00; background: #F0FFF0; padding: 10px; border-radius: 8px;"><strong>💊 话术处方：</strong>建议先使用‘呼应技术’接纳情绪，然后再进行沟通兜底。</p>
+        </div>
+        <button class="btn" onclick="finishReport()">完成并收录数据 🐾</button>
+    </div>
+
+    <div id="view-growth" class="page-view" style="background: #F5FFFA;">
+        <div class="card">
+            <h4 style="margin-bottom: 10px; color: #555;">📈 近期综合得分趋势</h4>
+            <div style="position: relative; height: 200px;"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div class="card">
+            <h4 style="margin-bottom: 10px; color: #555;">📒 AI 专属错题本</h4>
+            <div style="background: #FFF0F5; border-left: 4px solid var(--primary-pink); padding: 12px; border-radius: 10px; font-size: 0.9rem;">
+                <strong style="color: #FF69B4;">⚠️ 场景：亲戚饭局催婚</strong>
+                <p style="margin-top: 5px; color: #666;">失误：攻击性过高，直接回怼。</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav" id="main-nav">
+        <div class="nav-item active" id="nav-diagnosis" onclick="switchTab('diagnosis', '情商急救箱')">
+            <span class="nav-icon">🩺</span><span>急救箱</span>
+        </div>
+        <div class="nav-item" id="nav-sandbox" onclick="switchTab('sandbox', '极限沙盘配置')">
+            <span class="nav-icon">⚔️</span><span>实战沙盘</span>
+        </div>
+        <div class="nav-item" id="nav-growth" onclick="switchTab('growth', '成长手账')">
+            <span class="nav-icon">🌳</span><span>成长树</span>
+        </div>
+    </nav>
+
+</div>
+
+<script>
+    let chartsInitialized = false;
+    let currentTab = 'diagnosis'; // 记录当前属于哪个主功能流
+
+    // 核心路由导航函数 (用于页面间跳转)
+    function navigateTo(viewId, title) {
+        // 隐藏所有视图
+        document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+        // 显示目标视图
+        document.getElementById(viewId).classList.add('active');
+        // 更新顶部标题
+        document.getElementById('top-title').innerText = title;
+
+        // 控制顶部返回按钮和底部导航栏的显示/隐藏
+        const backBtn = document.getElementById('btn-back');
+        const bottomNav = document.getElementById('main-nav');
+        
+        if (viewId === 'view-report' || viewId === 'view-sandbox-chat') {
+            backBtn.style.display = 'block';
+            bottomNav.style.transform = 'translateY(100%)'; // 隐藏底部导航，增强沉浸感
+        } else {
+            backBtn.style.display = 'none';
+            bottomNav.style.transform = 'translateY(0)'; // 恢复底部导航
+        }
+    }
+
+    // 底部 Tab 切换逻辑 (重置每个模块到初始界面)
+    function switchTab(tabName, title) {
+        currentTab = tabName;
+        // 更新导航高亮
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.getElementById('nav-' + tabName).classList.add('active');
+
+        // 根据 Tab 路由到对应的初始视图
+        if (tabName === 'diagnosis') navigateTo('view-diagnosis-form', title);
+        if (tabName === 'sandbox') navigateTo('view-sandbox-config', title);
+        if (tabName === 'growth') {
+            navigateTo('view-growth', title);
+            if (!chartsInitialized) { initCharts(); chartsInitialized = true; }
+        }
+    }
+
+    // 返回按钮逻辑
+    function goBack() {
+        // 简单逻辑：点击返回，直接回到当前 Tab 的初始状态
+        if (currentTab === 'diagnosis') switchTab('diagnosis', '情商急救箱');
+        if (currentTab === 'sandbox') switchTab('sandbox', '极限沙盘配置');
+    }
+
+    // 报告页“完成”按钮逻辑
+    function finishReport() {
+        // 相当于完成当前流，返回首页
+        goBack();
+    }
+
+    // 沙盘发送消息逻辑 (仅前端演示)
+    function sendSandboxMsg() {
+        const input = document.getElementById('sandbox-input');
+        if (!input.value.trim()) return;
+        const chat = document.getElementById('sandbox-chat');
+        chat.innerHTML += `<div class="bubble user">${input.value}</div>`;
+        input.value = '';
+
+        setTimeout(() => {
+            document.getElementById('hp-bar').style.width = '60%';
+            document.getElementById('hp-bar').style.background = '#F1C40F';
+            document.getElementById('hp-text').innerText = '半信半疑 (60%)';
+            document.getElementById('hp-text').style.color = '#F1C40F';
+            chat.innerHTML += `<div class="bubble npc">你最好说到做到，不然明天开会大家一起丢人。</div>`;
+            chat.scrollTop = chat.scrollHeight;
+        }, 800);
+    }
+
+    // 初始化 Chart.js (保留了之前的图表代码)
+    function initCharts() {
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: ['周一', '周二', '周三', '周四', '周五'],
+                datasets: [{ label: '得分', data: [65, 72, 70, 85, 90], borderColor: '#98FB98', backgroundColor: 'rgba(152, 251, 152, 0.2)', fill: true, tension: 0.4 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 40, max: 100 } } }
+        });
+    }
+</script>
+</body>
+</html>
