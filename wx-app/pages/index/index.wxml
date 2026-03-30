@@ -1,0 +1,15 @@
+<!--index.wxml-->
+<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <button class="auth-btn" loading="{{loading}}" bindtap="onTapAuthLogin">
+      点击授权并登录
+    </button>
+
+    <view wx:if="{{nickName}}" class="user-card">
+      <image class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <text class="name">{{nickName}}</text>
+      <text class="openid">openid: {{openid}}</text>
+    </view>
+  </view>
+</scroll-view>

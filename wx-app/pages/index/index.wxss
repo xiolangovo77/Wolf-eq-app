@@ -1,0 +1,55 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7fb;
+}
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 40rpx 32rpx;
+}
+
+.auth-btn {
+  width: 100%;
+  background: #07c160;
+  color: #fff;
+  border-radius: 16rpx;
+}
+
+.user-card {
+  margin-top: 32rpx;
+  padding: 32rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+}
+
+.name {
+  margin-top: 16rpx;
+  font-size: 34rpx;
+  color: #222;
+  font-weight: 600;
+}
+
+.openid {
+  margin-top: 20rpx;
+  width: 100%;
+  font-size: 24rpx;
+  color: #666;
+  word-break: break-all;
+}

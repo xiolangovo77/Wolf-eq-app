@@ -25,3 +25,14 @@ springdoc:
     - group: 'default'
       paths-to-match: '/**'
       packages-to-scan: com.ecnu.controller
+wolf-eq-app:
+  wechat:
+    app-id: ${wolf-eq-app.wechat.app-id}
+    app-secret: ${wolf-eq-app.wechat.app-secret}
+  jwt:
+    # ??jwt??????????
+    user-secret-key: lxh
+    # ??jwt????
+    user-ttl: 7200000
+    # ?????????????
+    user-token-name: authentication
