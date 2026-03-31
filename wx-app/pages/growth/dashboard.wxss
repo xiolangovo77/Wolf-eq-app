@@ -1,63 +1,95 @@
-page {
-  background: #f6f7fb;
-}
-
-.page {
-  padding: 24rpx;
-}
-
-.card {
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 22rpx;
-  margin-bottom: 16rpx;
-}
-
-.range-row {
+.page-container {
+  box-sizing: border-box;
+  height: 100vh;
+  padding: 32rpx;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 152rpx);
+  background: var(--bg-color);
   display: flex;
-  gap: 12rpx;
+  flex-direction: column;
 }
 
-.range-btn {
-  flex: 1;
-  background: #f0f0f0;
-  color: #444;
-  font-size: 26rpx;
+/* --- 控制台：下拉范围选择 --- */
+.range-picker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
 }
 
-.range-btn.active {
-  background: #ff69b4;
-  color: #fff;
+.range-picker {
+  min-width: 220rpx;
 }
 
-.refresh-btn {
-  margin-top: 12rpx;
-  background: #4f7cff;
-  color: #fff;
+.range-value {
+  min-width: 220rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 24rpx;
+  border-radius: 36rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--light-pink), var(--primary-pink));
+  box-shadow: 0 8rpx 20rpx rgba(255, 105, 180, 0.25);
+}
+
+/* --- 列表与气泡样式 --- */
+.block-header {
+  margin-bottom: 24rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 4rpx dashed #f0f4f8; /* 软萌的虚线分割 */
 }
 
 .block-title {
-  font-size: 30rpx;
-  font-weight: 700;
-  color: #1f1f1f;
-  margin-bottom: 10rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: 2rpx;
 }
 
-.trend-item,
-.radar-item {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1rpx solid #f0f0f0;
-  padding: 12rpx 0;
-  color: #444;
+.empty-state {
+  padding: 60rpx 0;
+  color: #b0b8c1;
+  font-size: 28rpx;
+  font-weight: 500;
 }
 
-.trend-item:last-child,
-.radar-item:last-child {
-  border-bottom: 0;
+.chart-canvas {
+  width: 100%;
+  height: 420rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
 }
 
-.empty {
-  color: #888;
-  padding: 10rpx 0;
+.radar-canvas {
+  height: 460rpx;
+}
+
+.radar-meta {
+  margin-top: 16rpx;
+}
+
+/* 气泡式列表项 */
+.list-item {
+  padding: 24rpx 32rpx;
+  margin-bottom: 16rpx;
+  background: #fafcff; /* 极其浅的蓝灰色，增加呼吸感 */
+  border-radius: 24rpx;
+}
+
+.list-item:last-child {
+  margin-bottom: 0;
+}
+
+.item-date, .item-label {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 28rpx;
+}
+
+.item-score {
+  color: var(--primary-pink);
+  font-weight: 800;
+  font-size: 34rpx;
 }

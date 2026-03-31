@@ -1,9 +1,12 @@
 Page({
   data: {
-    nickName: '修炼者'
+    nickName: '修炼者',
+    avatarUrl: '',
+    showAvatarMenu: false
   },
 
   onShow() {
+    this.updateTabBarSelected()
     const token = wx.getStorageSync('token')
     if (!token) {
       wx.redirectTo({
@@ -14,7 +17,9 @@ Page({
 
     const profile = wx.getStorageSync('profile') || {}
     this.setData({
-      nickName: profile.nickName || '修炼者'
+      nickName: profile.nickName || '修炼者',
+      avatarUrl: profile.avatarUrl || profile.headImgUrl || profile.headimgurl || '',
+      showAvatarMenu: false
     })
   },
 
@@ -31,10 +36,29 @@ Page({
   },
 
   onLogout() {
+    this.setData({ showAvatarMenu: false })
     wx.removeStorageSync('token')
     wx.removeStorageSync('profile')
     wx.redirectTo({
       url: '/pages/index/index'
     })
+  },
+
+  onToggleAvatarMenu() {
+    this.setData({
+      showAvatarMenu: !this.data.showAvatarMenu
+    })
+  },
+
+  onHideAvatarMenu() {
+    if (!this.data.showAvatarMenu) return
+    this.setData({ showAvatarMenu: false })
+  },
+
+  updateTabBarSelected() {
+    if (typeof this.getTabBar !== 'function') return
+    const tabBar = this.getTabBar()
+    if (!tabBar || typeof tabBar.setData !== 'function') return
+    tabBar.setData({ selected: 0 })
   }
 })

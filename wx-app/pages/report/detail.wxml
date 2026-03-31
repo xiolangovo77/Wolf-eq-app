@@ -1,10 +1,22 @@
 <view class="page">
-  <view class="card">
-    <view class="total">综合得分：{{report.totalScore || 0}}</view>
-    <view class="line"><text>自我认知</text><text>{{report.scoreSelfAwareness || 0}}</text></view>
-    <view class="line"><text>自我管理</text><text>{{report.scoreSelfManagement || 0}}</text></view>
-    <view class="line"><text>社会认知</text><text>{{report.scoreSocialAwareness || 0}}</text></view>
-    <view class="line"><text>关系管理</text><text>{{report.scoreRelationManagement || 0}}</text></view>
+  <view class="overview-card">
+    <text class="overview-title">本次情商综合得分</text>
+    
+    <view class="ring-wrap">
+      <image wx:if="{{pendingRingImageUrl && !ringImageReady}}" src="{{pendingRingImageUrl}}" class="ring-preload" bindload="onRingImageLoad"></image>
+      <image wx:if="{{ringImageReady}}" src="{{ringImageUrl}}" class="ring-canvas"></image>
+      <canvas wx:if="{{!ringImageReady}}" id="scoreRing" type="2d" class="ring-canvas"></canvas>
+    </view>
+
+    <view class="score-row" wx:for="{{scoreItems}}" wx:key="label">
+      <view class="score-top">
+        <text class="line-label">{{item.label}}</text>
+        <text class="line-score">{{item.score}}分</text>
+      </view>
+      <view class="track">
+        <view class="bar" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+      </view>
+    </view>
   </view>
 
   <view class="card">
@@ -17,5 +29,5 @@
     <view class="content">{{report.adviceText || '暂无'}}</view>
   </view>
 
-  <button class="back-btn" bindtap="goBackBySource">完成</button>
+  <button class="back-btn" bindtap="goBackBySource">完成并返回首页</button>
 </view>

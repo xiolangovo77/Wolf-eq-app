@@ -1,11 +1,20 @@
-<view class="page">
+<scroll-view class="page" scroll-y="true">
   <view class="card">
+    <view class="hero">
+      <view class="hero-action-row">
+        <view class="back-home-btn" bindtap="onBackHome">{{'<'}}</view>
+        <text class="hero-badge">SANDBOX MODE</text>
+      </view>
+      <text class="hero-title">沟通沙盘 · 对话演练</text>
+      <text class="hero-desc">快速随机生成或手动定制场景，沉浸式体验真实沟通挑战。</text>
+    </view>
+
     <view class="mode-row">
       <button class="mode-btn {{mode==='random'?'active':''}}" data-mode="random" bindtap="onModeChange">完全随机</button>
       <button class="mode-btn {{mode==='custom'?'active':''}}" data-mode="custom" bindtap="onModeChange">定制关卡</button>
     </view>
 
-    <view wx:if="{{mode==='custom'}}">
+    <view class="custom-panel" wx:if="{{mode==='custom'}}">
       <view class="field">
         <text class="label">场景描述</text>
         <textarea class="textarea" value="{{form.scenarioDescription}}" data-key="scenarioDescription" bindinput="onInput" />
@@ -22,4 +31,4 @@
 
     <button class="submit-btn" loading="{{loading}}" bindtap="onCreate">生成并进入聊天</button>
   </view>
-</view>
+</scroll-view>

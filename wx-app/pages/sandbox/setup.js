@@ -23,6 +23,17 @@ Page({
     })
   },
 
+  onBackHome() {
+    wx.switchTab({
+      url: '/pages/home/home',
+      fail: () => {
+        wx.reLaunch({
+          url: '/pages/home/home'
+        })
+      }
+    })
+  },
+
   async onCreate() {
     if (this.data.loading) return
     this.setData({ loading: true })

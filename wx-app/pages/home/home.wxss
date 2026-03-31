@@ -1,67 +1,154 @@
-page {
-  background: #f6f7fb;
-}
-
-.page {
+/* pages/home/home.wxss */
+.page-container {
   box-sizing: border-box;
-  min-height: 100vh;
-  padding: calc(constant(safe-area-inset-top) + 28rpx) 28rpx calc(constant(safe-area-inset-bottom) + 28rpx);
-  padding: calc(env(safe-area-inset-top) + 28rpx) 28rpx calc(env(safe-area-inset-bottom) + 28rpx);
+  height: 100vh;
+  padding: calc(env(safe-area-inset-top) + 32rpx) 32rpx calc(env(safe-area-inset-bottom) + 32rpx);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 152rpx);
+  background: var(--bg-color);
+  display: flex;
+  flex-direction: column;
 }
 
+/* --- 用户卡片定制 --- */
 .user-card {
-  background: #ffffff;
-  border-radius: 20rpx;
-  padding: 28rpx;
+  margin-bottom: 40rpx;
+  padding: 38rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fff5fb 40%, #eef3ff 100%);
+  border: 2rpx solid rgba(255, 255, 255, 0.92);
+  border-radius: 34rpx;
+  box-shadow: 0 18rpx 42rpx rgba(124, 110, 233, 0.16);
+}
+
+.user-top {
+  position: relative;
+}
+
+.user-text {
+  flex: 1;
 }
 
 .welcome {
-  font-size: 36rpx;
-  color: #1f1f1f;
-  font-weight: 700;
+  font-size: 44rpx;
+  color: var(--text-main);
+  font-weight: 800;
+  letter-spacing: 2rpx;
 }
 
 .desc {
-  margin-top: 10rpx;
-  display: block;
-  font-size: 26rpx;
-  color: #777;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: var(--text-sub);
+  line-height: 1.5;
 }
 
-.logout-btn {
-  margin-top: 18rpx;
-  width: 220rpx;
-  height: 64rpx;
-  line-height: 64rpx;
-  font-size: 24rpx;
-  color: #666;
-  background: #f1f1f1;
-  border-radius: 12rpx;
+.avatar-wrap {
+  position: relative;
+  margin-left: 24rpx;
+}
+
+.user-avatar {
+  width: 118rpx;
+  height: 118rpx;
+  border-radius: 50%;
+  border: 4rpx solid #ffffff;
+  box-shadow: 0 8rpx 22rpx rgba(255, 105, 180, 0.3);
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  background: linear-gradient(135deg, #ff8fcb 0%, #8c87ff 100%);
+}
+
+.avatar-menu {
+  position: absolute;
+  right: 0;
+  top: 132rpx;
+  min-width: 168rpx;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  box-shadow: 0 16rpx 34rpx rgba(121, 105, 225, 0.22);
+  overflow: hidden;
+  z-index: 9;
+}
+
+.avatar-menu-item {
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #5f538f;
+  font-weight: 600;
+}
+
+.user-tag-row {
+  margin-top: 24rpx;
+}
+
+.user-tag {
+  display: inline-block;
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #745ea9;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1rpx solid rgba(124, 110, 233, 0.2);
+}
+
+/* --- 功能入口卡片定制 --- */
+.entries-container {
+  gap: 32rpx; /* Skyline 中 Flex 容器的间距神属性 */
 }
 
 .entry-card {
-  margin-top: 24rpx;
-  border-radius: 20rpx;
-  padding: 30rpx;
-  color: #fff;
+  position: relative;
+  height: 240rpx;
+  border-radius: var(--radius-lg);
+  padding: 44rpx;
+  overflow: hidden;
+  box-shadow: 0 16rpx 36rpx rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: center;
 }
 
-.pink {
-  background: linear-gradient(135deg, #ff8fb1, #ff69b4);
+.pink-theme {
+  background: linear-gradient(135deg, #ff9ebf, #ff69b4);
 }
 
-.blue {
-  background: linear-gradient(135deg, #68a7ff, #4f7cff);
+.blue-theme {
+  background: linear-gradient(135deg, #8bc1ff, #5c93ff);
+}
+
+.card-content {
+  z-index: 2;
 }
 
 .entry-title {
-  font-size: 32rpx;
-  font-weight: 700;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
 }
 
 .entry-subtitle {
-  display: block;
-  margin-top: 12rpx;
-  font-size: 25rpx;
-  opacity: 0.95;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+/* 卡片右下角的半透明装饰圆，打破沉闷增加灵动感 */
+.card-decoration {
+  position: absolute;
+  right: -40rpx;
+  bottom: -40rpx;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 1;
 }

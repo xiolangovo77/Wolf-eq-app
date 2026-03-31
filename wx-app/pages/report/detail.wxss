@@ -1,53 +1,142 @@
 page {
-  background: #f6f7fb;
+  background: transparent;
 }
 
+/* --- ✅ 修复：开启 CSS 内部滚动，同时作为父定位基准 --- */
 .page {
-  padding: 24rpx;
+  height: 100vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.overview-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx dashed rgba(245, 101, 183, 0.5);
+  box-shadow: 0 14rpx 36rpx rgba(122, 106, 232, 0.12);
+}
+
+.overview-title {
+  display: block;
+  text-align: center;
+  color: #111111;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+/* --- ✅ 修复：将圆环容器设为相对定位基准 --- */
+.ring-wrap {
+  margin: 24rpx auto 20rpx;
+  width: 280rpx;
+  height: 280rpx;
+  position: relative; /* 这里非常关键 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- ✅ 修复：将 Canvas 设为绝对定位，从页面流中脱离 --- */
+.ring-canvas {
+  width: 280rpx;
+  height: 280rpx;
+  position: absolute; /* 这将圆环“锚定”在父定位基准中 */
+}
+
+.ring-preload {
+  position: absolute;
+  width: 2rpx;
+  height: 2rpx;
+  opacity: 0;
+  left: -9999px;
+  top: -9999px;
+}
+
+.score-row {
+  margin-top: 16rpx;
+}
+
+.score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.track {
+  height: 14rpx;
+  border-radius: 999rpx;
+  background: #e7e7ec;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 999rpx;
 }
 
 .card {
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 24rpx;
-  margin-bottom: 18rpx;
-}
-
-.total {
-  font-size: 36rpx;
-  font-weight: 700;
-  color: #ff69b4;
-  margin-bottom: 16rpx;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid rgba(255, 255, 255, 0.95);
+  border-radius: 28rpx;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 14rpx 36rpx rgba(122, 106, 232, 0.16);
 }
 
 .line {
   display: flex;
   justify-content: space-between;
-  color: #444;
-  padding: 10rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  align-items: center;
+  color: #4f418a;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid rgba(122, 106, 232, 0.14);
 }
 
 .line:last-child {
   border-bottom: 0;
 }
 
-.block-title {
-  font-size: 29rpx;
+.line-label {
+  font-size: 33rpx;
+  color: #111111;
+  font-weight: 600;
+}
+
+.line-score {
+  font-size: 33rpx;
   font-weight: 700;
-  color: #1f1f1f;
+  color: #111111;
+}
+
+.block-title {
+  font-size: 31rpx;
+  font-weight: 800;
+  color: #3d317b;
 }
 
 .content {
-  margin-top: 12rpx;
-  color: #555;
-  line-height: 1.7;
+  margin-top: 14rpx;
+  color: #594a95;
+  line-height: 1.8;
   font-size: 27rpx;
 }
 
 .back-btn {
-  margin-top: 20rpx;
-  background: #ff69b4;
+  margin-top: 16rpx;
+  margin-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+  height: 88rpx;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff66ba 0%, #8770ff 56%, #58bbff 100%);
   color: #fff;
-  border-radius: 14rpx;
+  border-radius: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 16rpx 34rpx rgba(127, 112, 246, 0.35);
 }

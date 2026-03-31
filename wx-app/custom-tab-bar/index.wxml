@@ -1,0 +1,12 @@
+<view class="tabbar-wrap">
+  <view class="tabbar">
+    <view class="tab-item {{selected===0 ? 'active' : ''}}" bindtap="goHome">
+      <text class="tab-icon">{{selected===0 ? '🏡' : '🏠'}}</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item {{selected===1 ? 'active' : ''}}" bindtap="goGrowth">
+      <text class="tab-icon">{{selected===1 ? '📊' : '📈'}}</text>
+      <text class="tab-text">成长趋势</text>
+    </view>
+  </view>
+</view>

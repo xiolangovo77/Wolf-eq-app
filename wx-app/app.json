@@ -9,6 +9,7 @@
     "pages/sandbox/chat"
   ],
   "tabBar": {
+    "custom": true,
     "color": "#666666",
     "selectedColor": "#ff69b4",
     "backgroundColor": "#ffffff",

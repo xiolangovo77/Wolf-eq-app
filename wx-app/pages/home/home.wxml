@@ -1,17 +1,38 @@
-<view class="page">
-  <view class="user-card">
-    <text class="welcome">你好，{{nickName}}</text>
-    <text class="desc">今天想练哪一项？</text>
-    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+<scroll-view class="page-container" scroll-y type="list" bindtap="onHideAvatarMenu">
+  
+  <view class="global-card user-card">
+    <view class="user-top flex-between">
+      <view class="user-text flex-col">
+        <text class="welcome">你好，{{nickName}} ✨</text>
+        <text class="desc">今天想练哪一项？来一场情商升级吧</text>
+      </view>
+      <view class="avatar-wrap" catchtap="onToggleAvatarMenu">
+        <image wx:if="{{avatarUrl}}" class="user-avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view wx:else class="user-avatar avatar-fallback">😊</view>
+        <view wx:if="{{showAvatarMenu}}" class="avatar-menu">
+          <view class="avatar-menu-item" catchtap="onLogout">退出登录</view>
+        </view>
+      </view>
+    </view>
+
   </view>
 
-  <view class="entry-card pink" bindtap="goDiagnosis">
-    <text class="entry-title">情商急救箱（扫地雷）</text>
-    <text class="entry-subtitle">输入场景，快速获得体检报告</text>
+  <view class="entries-container flex-col">
+    <view class="entry-card pink-theme flex-col" bindtap="goDiagnosis">
+      <view class="card-content flex-col">
+        <text class="entry-title">情商急救箱 (扫地雷)</text>
+        <text class="entry-subtitle">输入场景，快速获得体检报告</text>
+      </view>
+      <view class="card-decoration"></view>
+    </view>
+
+    <view class="entry-card blue-theme flex-col" bindtap="goSandbox">
+      <view class="card-content flex-col">
+        <text class="entry-title">极限沙盘实战</text>
+        <text class="entry-subtitle">3-5 回合高压沟通演练</text>
+      </view>
+      <view class="card-decoration"></view>
+    </view>
   </view>
 
-  <view class="entry-card blue" bindtap="goSandbox">
-    <text class="entry-title">极限沙盘实战</text>
-    <text class="entry-subtitle">3-5 回合高压沟通演练</text>
-  </view>
-</view>
+</scroll-view>

@@ -45,6 +45,12 @@ Page({
     }
   },
 
+  onBackHome() {
+    wx.switchTab({
+      url: '/pages/home/home'
+    })
+  },
+
   requestDiagnosis(data) {
     return new Promise((resolve, reject) => {
       wx.request({

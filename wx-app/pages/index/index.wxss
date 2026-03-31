@@ -1,42 +1,58 @@
-page {
-  background: #f6f7fb;
-}
-
-.page {
+/* 页面外层容器：全屏居中 */
+.page-container {
+  box-sizing: border-box;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32rpx;
-  box-sizing: border-box;
+  background: var(--bg-color); 
+  padding: 40rpx;
 }
 
-.card {
+/* 覆盖 global-card 的部分默认边距，适应登录页的居中需求 */
+.login-card {
   width: 100%;
-  background: #ffffff;
-  border-radius: 24rpx;
-  padding: 48rpx 36rpx;
-  box-sizing: border-box;
+  padding: 80rpx 40rpx;
+  margin-bottom: 0;
+  align-items: center; /* 让内部元素全部水平居中 */
+}
+
+/* 高级感写实头像：带有一点品牌色的边框和呼吸感阴影 */
+.hero-mascot {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  margin-bottom: 40rpx;
+  border: 8rpx solid var(--primary-pink);
+  box-shadow: 0 16rpx 32rpx rgba(255, 105, 180, 0.2);
 }
 
 .title {
-  font-size: 44rpx;
-  color: #1f1f1f;
-  font-weight: 700;
-  text-align: center;
+  font-size: 52rpx;
+  color: var(--text-main);
+  font-weight: 800;
+  letter-spacing: 4rpx;
 }
 
 .subtitle {
-  margin-top: 20rpx;
-  text-align: center;
-  color: #666;
+  margin-top: 24rpx;
+  color: var(--text-sub);
   font-size: 28rpx;
 }
 
+/* 活泼的微信登录按钮 */
 .auth-btn {
-  margin-top: 40rpx;
-  width: 100%;
-  background: #07c160;
-  color: #fff;
-  border-radius: 16rpx;
+  margin-top: 70rpx;
+  width: 100% !important; /* 必须覆盖微信按钮的默认宽度 */
+  height: 100rpx;
+  background: linear-gradient(135deg, #20d276, #07c160); /* 让微信绿也生动起来 */
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 50rpx; /* 胶囊形状，超级饱满 */
+  box-shadow: 0 16rpx 32rpx rgba(7, 193, 96, 0.25); /* 绿色发光阴影 */
+  border: none;
+}
+
+/* 按钮按下的反馈状态 */
+.auth-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 8rpx 16rpx rgba(7, 193, 96, 0.15);
 }
