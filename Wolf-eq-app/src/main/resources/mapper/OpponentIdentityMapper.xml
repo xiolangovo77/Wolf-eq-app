@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ecnu.mapper.OpponentIdentityMapper">
+
+    <select id="listAll" resultType="com.ecnu.model.entity.OpponentIdentity">
+        SELECT id, identity, is_deleted, create_time, update_time
+        FROM opponent_identity
+        WHERE is_deleted = 0
+        ORDER BY id ASC
+    </select>
+
+</mapper>

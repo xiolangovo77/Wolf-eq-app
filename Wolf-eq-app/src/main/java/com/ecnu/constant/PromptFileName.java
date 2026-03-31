@@ -1,5 +1,21 @@
 package com.ecnu.constant;
 
 public class PromptFileName {
-    public static final String SweepMines_PROMPT_TEMPLATE = "SweepMinesPrompt.txt";
+    // 扫地雷提示词
+    public static final String SWEEP_MINES_PROMPT_TEMPLATE = "SweepMinesPrompt.txt";
+
+    // 随机创建沙盘的场景标题提示词
+    public static final String RANDOMIZE_CREATE_SCENE_TITLE_PROMPT_TEMPLATE = "RandomizeCreateSceneTitlePrompt.txt";
+
+    // 随机创建沙盘提示词
+    public static final String RANDOMIZE_CREATE_SAND_TABLE_PROMPT_TEMPLATE = "RandomizeCreateSandTablePrompt.txt";
+
+    // 定制创建沙盘提示词
+    public static final String CUSTOMIZE_CREATE_SAND_TABLE_PROMPT_TEMPLATE = "CustomizeCreateSandTablePrompt.txt";
+
+    // 沙盘聊天室提示词
+    public static final String SAND_TABLE_CHAT_PROMPT_TEMPLATE = "SandTableChatPrompt.txt";
+
+    // 沙盘情商检查报告提示词
+    public static final String SAND_TABLE_EQ_CHECK_UP_PROMPT_TEMPLATE = "SandTableEQCheckUpPrompt.txt";
 }

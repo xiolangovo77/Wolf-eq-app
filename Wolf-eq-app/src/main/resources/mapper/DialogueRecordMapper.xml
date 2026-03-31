@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ecnu.mapper.DialogueRecordMapper">
+
+    <insert id="insert">
+        insert into dialogue_record(user_id,chat_room_id, round_num, role, content, npc_emotion_score, is_deleted, create_time, update_time)
+        values (#{userId},#{chatRoomId}, #{roundNum}, #{role}, #{content}, #{npcEmotionScore}, #{isDeleted}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="updateRecordIdByChatRoomId">
+        update dialogue_record set record_id = #{recordId} where chat_room_id = #{chatRoomId} and is_deleted = 0
+    </update>
+
+
+</mapper>

@@ -19,6 +19,9 @@ public class DialogueRecord {
     @Schema(description = "主键 ID")
     private Long id;
 
+    @Schema(description = "聊天室 ID")
+    private Long chatRoomId;
+
     @Schema(description = "关联的情商记录 ID")
     private Long recordId;
 

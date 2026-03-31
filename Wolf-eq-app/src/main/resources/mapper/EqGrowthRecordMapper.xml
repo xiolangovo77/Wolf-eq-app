@@ -3,7 +3,7 @@
 <mapper namespace="com.ecnu.mapper.EqGrowthRecordMapper">
 
 
-    <insert id="insert">
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
         insert into eq_growth_record(user_id,module_type,scenario_description,scene_title,opponent_identity,relationship,total_score,score_self_awareness,score_self_management,score_social_awareness,score_relation_management,reason_text,advice_text,is_deleted,create_time,update_time)
         values(#{userId},#{moduleType},#{scenarioDescription},#{sceneTitle},#{opponentIdentity},#{relationship},#{totalScore},#{scoreSelfAwareness},#{scoreSelfManagement},#{scoreSocialAwareness},#{scoreRelationManagement},#{reasonText},#{adviceText},#{isDeleted},#{createTime},#{updateTime})
     </insert>

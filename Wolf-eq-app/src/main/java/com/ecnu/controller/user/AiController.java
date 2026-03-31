@@ -1,17 +1,15 @@
 package com.ecnu.controller.user;
 
-import com.ecnu.model.entity.EQCheckUpReport;
-import com.ecnu.model.entity.SweepMines;
+import com.ecnu.model.dto.SandTableUserMessage;
+import com.ecnu.model.entity.*;
 import com.ecnu.result.Result;
 import com.ecnu.service.AiService;
+import com.ecnu.service.DialogueRecordService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/user/ai")
@@ -22,6 +20,9 @@ public class AiController {
     @Resource
     private AiService aiService;
 
+    @Resource
+    private DialogueRecordService dialogueRecordService;
+
     /**
      * 扫地雷
      */
@@ -31,5 +32,60 @@ public class AiController {
         log.info("sweepMines:{}", sweepMines);
         EQCheckUpReport eqCheckUpReport = aiService.SweepMinesProject(sweepMines);
         return Result.success(eqCheckUpReport);
+    }
+
+    /**
+     * 随机创建沙盘
+     */
+    @GetMapping("/sandtable/randomize")
+    @Operation(summary = "随机创建沙盘")
+    public Result<SandTable> randomizeCreateSandTable(Long chatRoomId) {
+        log.info("randomizeCreateSandTable");
+        SandTable aiSandTable = aiService.randomizeCreateSandTable(chatRoomId);
+        return Result.success(aiSandTable);
+    }
+
+    /**
+     * 定制化创建沙盘
+     */
+    @PostMapping("/sandtable/customize")
+    @Operation(summary = "定制化创建沙盘")
+    public Result<SandTable> customizeCreateSandTable(@RequestBody SandTable sandTable) {
+        log.info("customizeCreateSandTable:{}", sandTable);
+        SandTable aiSandTable = aiService.customizeCreateSandTable(sandTable);
+        return Result.success(aiSandTable);
+    }
+
+    /**
+     * 沙盘聊天
+     */
+    @PostMapping("/sandtable/chat/ai")
+    @Operation(summary = "沙盘AI聊天")
+    public Result<SandTableNPCAnswer> sandTableChatAI(@RequestBody SandTableChat sandTableChat) {
+        log.info("sandTableChat:{}", sandTableChat);
+        SandTableNPCAnswer sandTableNPCAnswer = aiService.sandTableChat(sandTableChat);
+        return Result.success(sandTableNPCAnswer);
+    }
+
+    /**
+     * 沙盘情商报告
+     */
+    @PostMapping("/sandtable/report")
+    @Operation(summary = "沙盘情商报告")
+    public Result<EQCheckUpReport> sandTableReport(@RequestBody SandTableChat sandTableChat){
+        log.info("sandTableReport:{}", sandTableChat);
+        EQCheckUpReport eqCheckUpReport = aiService.SandTableReport(sandTableChat);
+        return Result.success(eqCheckUpReport);
+    }
+
+    /**
+     * 沙盘用户聊天
+     */
+    @PostMapping("/sandtable/chat/user")
+    @Operation(summary = "沙盘用户聊天")
+    public Result sandTableChatAI(@RequestBody SandTableUserMessage sandTableUserMessage){
+        log.info("sandTableChatAI:{}", sandTableUserMessage);
+        dialogueRecordService.insertUserMessage(sandTableUserMessage);
+        return Result.success();
     }
 }
