@@ -2,7 +2,6 @@
   <view class="card">
     <view class="hero">
       <view class="hero-action-row">
-        <view class="back-home-btn" bindtap="onBackHome">{{'<'}}</view>
         <text class="hero-badge">SWEEP MODE</text>
       </view>
       <view class="hero-content">
@@ -13,7 +12,7 @@
 
     <view class="field">
       <text class="label">场景描述</text>
-      <textarea class="textarea textarea-compact" style="height: 190rpx; min-height: 190rpx;" placeholder="例如：微信私聊，客户临下班改需求" value="{{form.scenarioDescription}}" data-key="scenarioDescription" bindinput="onInput" />
+      <textarea class="textarea textarea-compact" style="height: 170rpx; min-height: 170rpx;" placeholder="例如：微信私聊，客户临下班改需求" value="{{form.scenarioDescription}}" data-key="scenarioDescription" bindinput="onInput" />
     </view>
     <view class="field">
       <text class="label">对方身份</text>
@@ -25,11 +24,11 @@
     </view>
     <view class="field">
       <text class="label">对方第一句话</text>
-      <textarea class="textarea textarea-compact" style="height: 190rpx; min-height: 190rpx;" placeholder="请输入对方说的话" value="{{form.opponentSay}}" data-key="opponentSay" bindinput="onInput" />
+      <textarea class="textarea textarea-compact" style="height: 170rpx; min-height: 170rpx;" placeholder="请输入对方说的话" value="{{form.opponentSay}}" data-key="opponentSay" bindinput="onInput" />
     </view>
     <view class="field">
       <text class="label">你准备发的回复</text>
-      <textarea class="textarea textarea-compact" style="height: 190rpx; min-height: 190rpx;" placeholder="请输入你的回复" value="{{form.selfSay}}" data-key="selfSay" bindinput="onInput" />
+      <textarea class="textarea textarea-compact" style="height: 170rpx; min-height: 170rpx;" placeholder="请输入你的回复" value="{{form.selfSay}}" data-key="selfSay" bindinput="onInput" />
     </view>
 
     <button class="submit-btn" loading="{{loading}}" bindtap="onSubmit">提交诊断</button>

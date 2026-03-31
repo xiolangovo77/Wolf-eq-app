@@ -11,7 +11,7 @@
 
   <view class="global-card">
     <view class="block-header flex-center">
-      <text class="block-title">✨ 情商趋势 (按天均值)</text>
+      <text class="block-title">✨ 情商趋势</text>
     </view>
     
     <view wx:if="{{trendList.length === 0}}" class="empty-state flex-center">暂无数据 ☁️</view>
@@ -20,7 +20,7 @@
 
   <view class="global-card">
     <view class="block-header flex-center">
-      <text class="block-title">📊 四维能力雷达 (均值)</text>
+      <text class="block-title">📊 四维能力雷达</text>
     </view>
     <canvas canvas-id="radarCanvas" class="chart-canvas radar-canvas"></canvas>
   </view>

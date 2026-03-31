@@ -2,7 +2,6 @@
   <view class="card">
     <view class="hero">
       <view class="hero-action-row">
-        <view class="back-home-btn" bindtap="onBackHome">{{'<'}}</view>
         <text class="hero-badge">SANDBOX MODE</text>
       </view>
       <text class="hero-title">沟通沙盘 · 对话演练</text>
@@ -10,7 +9,7 @@
     </view>
 
     <view class="mode-row">
-      <button class="mode-btn {{mode==='random'?'active':''}}" data-mode="random" bindtap="onModeChange">完全随机</button>
+      <button class="mode-btn {{mode==='random'?'active':''}}" data-mode="random" bindtap="onModeChange">随机关卡</button>
       <button class="mode-btn {{mode==='custom'?'active':''}}" data-mode="custom" bindtap="onModeChange">定制关卡</button>
     </view>
 

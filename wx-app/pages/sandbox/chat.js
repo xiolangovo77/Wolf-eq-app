@@ -93,7 +93,7 @@ Page({
     try {
       const report = await this.requestReport()
       app.globalData.latestReport = report
-      wx.navigateTo({
+      wx.reLaunch({
         url: '/pages/report/detail?source=sandbox'
       })
     } catch (error) {

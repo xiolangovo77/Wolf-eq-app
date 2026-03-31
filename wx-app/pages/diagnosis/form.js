@@ -38,7 +38,7 @@ Page({
     try {
       const report = await this.requestDiagnosis(form)
       app.globalData.latestReport = report
-      wx.navigateTo({
+      wx.reLaunch({
         url: '/pages/report/detail?source=diagnosis'
       })
     } catch (error) {
@@ -55,17 +55,6 @@ Page({
     wx.switchTab({
       url: '/pages/home/home'
     })
-  },
-
-  onNavBack() {
-    const pages = getCurrentPages()
-    if (pages.length > 1) {
-      wx.navigateBack({
-        delta: 1
-      })
-      return
-    }
-    this.onBackHome()
   },
 
   requestDiagnosis(data) {
