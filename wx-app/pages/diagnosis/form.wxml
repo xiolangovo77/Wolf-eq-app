@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <text class="label">场景描述</text>
+      <textarea class="textarea" placeholder="例如：微信私聊，客户临下班改需求" value="{{form.scenarioDescription}}" data-key="scenarioDescription" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">对方身份</text>
+      <input class="input" placeholder="例如：同事" value="{{form.opponentIdentity}}" data-key="opponentIdentity" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">双方关系</text>
+      <input class="input" placeholder="例如：平级协作" value="{{form.relationship}}" data-key="relationship" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">对方第一句话</text>
+      <textarea class="textarea" placeholder="请输入对方说的话" value="{{form.opponentSay}}" data-key="opponentSay" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="label">你准备发的回复</text>
+      <textarea class="textarea" placeholder="请输入你的回复" value="{{form.selfSay}}" data-key="selfSay" bindinput="onInput" />
+    </view>
+    <button class="submit-btn" loading="{{loading}}" bindtap="onSubmit">提交诊断</button>
+  </view>
+</view>

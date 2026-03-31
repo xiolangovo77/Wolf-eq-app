@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="top-card">
+    <text class="title">{{sceneTitle}}</text>
+    <text class="meta" wx:if="{{scenarioDescription}}">场景：{{scenarioDescription}}</text>
+    <text class="meta" wx:if="{{opponentIdentity || relationship}}">对方：{{opponentIdentity || '未知'}}  关系：{{relationship || '未知'}}</text>
+    <text class="hp">NPC 情绪值：{{npcEmotionScore}}</text>
+  </view>
+
+  <scroll-view class="chat-list" scroll-y="true">
+    <view wx:for="{{messages}}" wx:key="index" class="msg {{item.role==='user' ? 'user' : 'npc'}}">
+      {{item.content}}
+    </view>
+  </scroll-view>
+
+  <view class="input-row">
+    <input class="input" placeholder="{{isGameOver ? '本局已结束' : '输入你的回复'}}" disabled="{{isGameOver}}" value="{{inputText}}" bindinput="onInput" />
+    <button class="send-btn" loading="{{sending}}" disabled="{{isGameOver}}" bindtap="onSend">发送</button>
+  </view>
+
+  <button class="report-btn" loading="{{reportLoading}}" bindtap="onSettle">{{isGameOver ? '对话已结束，正在结算' : '结束并生成报告'}}</button>
+</view>

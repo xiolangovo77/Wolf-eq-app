@@ -1,0 +1,47 @@
+page {
+  background: #f6f7fb;
+}
+
+.page {
+  padding: 26rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 14rpx;
+  padding: 18rpx;
+  font-size: 28rpx;
+  background: #fff;
+}
+
+.textarea {
+  min-height: 150rpx;
+}
+
+.submit-btn {
+  margin-top: 10rpx;
+  background: #ff69b4;
+  color: #fff;
+  border-radius: 14rpx;
+}

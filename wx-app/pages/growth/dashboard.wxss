@@ -1,0 +1,63 @@
+page {
+  background: #f6f7fb;
+}
+
+.page {
+  padding: 24rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 22rpx;
+  margin-bottom: 16rpx;
+}
+
+.range-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.range-btn {
+  flex: 1;
+  background: #f0f0f0;
+  color: #444;
+  font-size: 26rpx;
+}
+
+.range-btn.active {
+  background: #ff69b4;
+  color: #fff;
+}
+
+.refresh-btn {
+  margin-top: 12rpx;
+  background: #4f7cff;
+  color: #fff;
+}
+
+.block-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f1f1f;
+  margin-bottom: 10rpx;
+}
+
+.trend-item,
+.radar-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #f0f0f0;
+  padding: 12rpx 0;
+  color: #444;
+}
+
+.trend-item:last-child,
+.radar-item:last-child {
+  border-bottom: 0;
+}
+
+.empty {
+  color: #888;
+  padding: 10rpx 0;
+}

@@ -1,0 +1,62 @@
+page {
+  background: #f6f7fb;
+}
+
+.page {
+  padding: 26rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.mode-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 22rpx;
+}
+
+.mode-btn {
+  flex: 1;
+  background: #f0f0f0;
+  color: #444;
+}
+
+.mode-btn.active {
+  background: #4f7cff;
+  color: #fff;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #333;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 14rpx;
+  padding: 18rpx;
+}
+
+.textarea {
+  min-height: 150rpx;
+}
+
+.submit-btn {
+  margin-top: 10rpx;
+  background: #4f7cff;
+  color: #fff;
+  border-radius: 14rpx;
+}

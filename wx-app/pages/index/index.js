@@ -1,13 +1,18 @@
 // index.js
-const BASE_URL = 'http://127.0.0.1:8080'
+const app = getApp()
 
 Page({
   data: {
-    nickName: '',
-    avatarUrl: '',
-    openid: '',
-    token: '',
     loading: false
+  },
+
+  onShow() {
+    const token = wx.getStorageSync('token')
+    if (token) {
+      wx.switchTab({
+        url: '/pages/home/home'
+      })
+    }
   },
 
   async onTapAuthLogin() {
@@ -15,26 +20,19 @@ Page({
     this.setData({ loading: true })
 
     try {
-      const profile = await this.getUserProfile()
       const { code } = await this.wxLogin()
       const loginRes = await this.requestLogin(code)
+      const profile = await this.getUserProfileSafe()
 
-      const { openid = '', token = '' } = (loginRes && loginRes.data) || {}
-
-      this.setData({
-        nickName: profile.userInfo.nickName || '',
-        avatarUrl: profile.userInfo.avatarUrl || '',
-        openid,
-        token
-      })
+      const { token = '' } = (loginRes && loginRes.data) || {}
 
       if (token) {
         wx.setStorageSync('token', token)
       }
+      wx.setStorageSync('profile', (profile && profile.userInfo) || {})
 
-      wx.showToast({
-        title: '登录成功',
-        icon: 'success'
+      wx.switchTab({
+        url: '/pages/home/home'
       })
     } catch (error) {
       const msg = (error && error.message) || '授权或登录失败'
@@ -57,6 +55,15 @@ Page({
     })
   },
 
+  async getUserProfileSafe() {
+    // 资料授权在不同基础库/隐私配置下可能被拦截，登录不应依赖它。
+    try {
+      return await this.getUserProfile()
+    } catch (e) {
+      return { userInfo: {} }
+    }
+  },
+
   wxLogin() {
     return new Promise((resolve, reject) => {
       wx.login({
@@ -75,7 +82,7 @@ Page({
   requestLogin(code) {
     return new Promise((resolve, reject) => {
       wx.request({
-        url: `${BASE_URL}/user/user/login`,
+        url: `${app.globalData.baseUrl}/user/user/login`,
         method: 'POST',
         header: {
           'content-type': 'application/json'

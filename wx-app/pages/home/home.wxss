@@ -1,0 +1,67 @@
+page {
+  background: #f6f7fb;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: calc(constant(safe-area-inset-top) + 28rpx) 28rpx calc(constant(safe-area-inset-bottom) + 28rpx);
+  padding: calc(env(safe-area-inset-top) + 28rpx) 28rpx calc(env(safe-area-inset-bottom) + 28rpx);
+}
+
+.user-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+}
+
+.welcome {
+  font-size: 36rpx;
+  color: #1f1f1f;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 10rpx;
+  display: block;
+  font-size: 26rpx;
+  color: #777;
+}
+
+.logout-btn {
+  margin-top: 18rpx;
+  width: 220rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  color: #666;
+  background: #f1f1f1;
+  border-radius: 12rpx;
+}
+
+.entry-card {
+  margin-top: 24rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  color: #fff;
+}
+
+.pink {
+  background: linear-gradient(135deg, #ff8fb1, #ff69b4);
+}
+
+.blue {
+  background: linear-gradient(135deg, #68a7ff, #4f7cff);
+}
+
+.entry-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.entry-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  opacity: 0.95;
+}

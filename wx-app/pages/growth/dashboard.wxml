@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="card">
+    <view class="range-row">
+      <button class="range-btn {{rangeType==='7d'?'active':''}}" data-type="7d" bindtap="onRangeChange">近7天</button>
+      <button class="range-btn {{rangeType==='30d'?'active':''}}" data-type="30d" bindtap="onRangeChange">近30天</button>
+      <button class="range-btn {{rangeType==='all'?'active':''}}" data-type="all" bindtap="onRangeChange">全部</button>
+    </view>
+    <button class="refresh-btn" loading="{{loading}}" bindtap="loadData">刷新数据</button>
+  </view>
+
+  <view class="card">
+    <view class="block-title">情商趋势（按天均值）</view>
+    <view wx:if="{{trendList.length === 0}}" class="empty">暂无数据</view>
+    <view wx:for="{{trendList}}" wx:key="index" class="trend-item">
+      <text>{{item.date}}</text>
+      <text>{{item.totalScore}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="block-title">四维能力雷达（均值）</view>
+    <view class="radar-item"><text>自我认知</text><text>{{radar.scoreSelfAwareness}}</text></view>
+    <view class="radar-item"><text>自我管理</text><text>{{radar.scoreSelfManagement}}</text></view>
+    <view class="radar-item"><text>社会认知</text><text>{{radar.scoreSocialAwareness}}</text></view>
+    <view class="radar-item"><text>关系管理</text><text>{{radar.scoreRelationManagement}}</text></view>
+  </view>
+</view>

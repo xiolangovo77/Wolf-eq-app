@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="user-card">
+    <text class="welcome">你好，{{nickName}}</text>
+    <text class="desc">今天想练哪一项？</text>
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <view class="entry-card pink" bindtap="goDiagnosis">
+    <text class="entry-title">情商急救箱（扫地雷）</text>
+    <text class="entry-subtitle">输入场景，快速获得体检报告</text>
+  </view>
+
+  <view class="entry-card blue" bindtap="goSandbox">
+    <text class="entry-title">极限沙盘实战</text>
+    <text class="entry-subtitle">3-5 回合高压沟通演练</text>
+  </view>
+</view>

@@ -1,0 +1,90 @@
+page {
+  background: #f6f7fb;
+}
+
+.page {
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx;
+  gap: 16rpx;
+}
+
+.top-card {
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 20rpx;
+}
+
+.title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #666;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.hp {
+  margin-top: 10rpx;
+  display: block;
+  color: #666;
+}
+
+.chat-list {
+  flex: 1;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 20rpx;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 14rpx 18rpx;
+  border-radius: 14rpx;
+  margin-bottom: 14rpx;
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+
+.msg.user {
+  margin-left: auto;
+  background: #4f7cff;
+  color: #fff;
+}
+
+.msg.npc {
+  background: #f3f3f3;
+  color: #333;
+}
+
+.input-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.input {
+  flex: 1;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  height: 76rpx;
+}
+
+.send-btn {
+  width: 140rpx;
+  background: #4f7cff;
+  color: #fff;
+}
+
+.report-btn {
+  background: #ff69b4;
+  color: #fff;
+}
