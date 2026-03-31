@@ -7,4 +7,28 @@
         insert into eq_growth_record(user_id,module_type,scenario_description,scene_title,opponent_identity,relationship,total_score,score_self_awareness,score_self_management,score_social_awareness,score_relation_management,reason_text,advice_text,is_deleted,create_time,update_time)
         values(#{userId},#{moduleType},#{scenarioDescription},#{sceneTitle},#{opponentIdentity},#{relationship},#{totalScore},#{scoreSelfAwareness},#{scoreSelfManagement},#{scoreSocialAwareness},#{scoreRelationManagement},#{reasonText},#{adviceText},#{isDeleted},#{createTime},#{updateTime})
     </insert>
+
+    <select id="listTrendByDateRange" resultType="com.ecnu.model.vo.EqTrendPointVO">
+        SELECT DATE(create_time) AS date,
+               ROUND(AVG(total_score), 2) AS total_score
+        FROM eq_growth_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+          AND create_time &gt;= #{startTime}
+          AND create_time &lt; #{endTime}
+        GROUP BY DATE(create_time)
+        ORDER BY DATE(create_time) ASC
+    </select>
+
+    <select id="getAbilityRadarByDateRange" resultType="com.ecnu.model.vo.EqAbilityRadarVO">
+        SELECT ROUND(COALESCE(AVG(score_self_awareness), 0), 2) AS score_self_awareness,
+               ROUND(COALESCE(AVG(score_self_management), 0), 2) AS score_self_management,
+               ROUND(COALESCE(AVG(score_social_awareness), 0), 2) AS score_social_awareness,
+               ROUND(COALESCE(AVG(score_relation_management), 0), 2) AS score_relation_management
+        FROM eq_growth_record
+        WHERE user_id = #{userId}
+          AND is_deleted = 0
+          AND create_time &gt;= #{startTime}
+          AND create_time &lt; #{endTime}
+    </select>
 </mapper>
