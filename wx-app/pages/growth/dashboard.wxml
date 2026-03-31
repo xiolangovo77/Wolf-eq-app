@@ -1,4 +1,4 @@
-<scroll-view class="page-container" scroll-y type="list">
+<view class="page-container">
   
   <view class="global-card">
     <view class="range-picker-row">
@@ -25,4 +25,17 @@
     <canvas canvas-id="radarCanvas" class="chart-canvas radar-canvas"></canvas>
   </view>
 
-</scroll-view>
+  <cover-view class="growth-bottom-nav">
+    <cover-view class="growth-bottom-pill">
+      <cover-view class="growth-tab-item" bindtap="goHomeTab">
+        <cover-view class="growth-tab-icon">🏠</cover-view>
+        <cover-view class="growth-tab-text">首页</cover-view>
+      </cover-view>
+      <cover-view class="growth-tab-item active">
+        <cover-view class="growth-tab-icon">📊</cover-view>
+        <cover-view class="growth-tab-text">成长趋势</cover-view>
+      </cover-view>
+    </cover-view>
+  </cover-view>
+
+</view>

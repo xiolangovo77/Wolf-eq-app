@@ -1,4 +1,4 @@
-<view class="tabbar-wrap">
+<view wx:if="{{!hidden}}" class="tabbar-wrap">
   <view class="tabbar">
     <view class="tab-item {{selected===0 ? 'active' : ''}}" bindtap="goHome">
       <text class="tab-icon">{{selected===0 ? '🏡' : '🏠'}}</text>

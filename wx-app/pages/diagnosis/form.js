@@ -12,6 +12,12 @@ Page({
     }
   },
 
+  onShow() {
+    wx.setNavigationBarTitle({
+      title: '扫地雷'
+    })
+  },
+
   onInput(e) {
     const { key } = e.currentTarget.dataset
     const value = e.detail.value
@@ -49,6 +55,17 @@ Page({
     wx.switchTab({
       url: '/pages/home/home'
     })
+  },
+
+  onNavBack() {
+    const pages = getCurrentPages()
+    if (pages.length > 1) {
+      wx.navigateBack({
+        delta: 1
+      })
+      return
+    }
+    this.onBackHome()
   },
 
   requestDiagnosis(data) {

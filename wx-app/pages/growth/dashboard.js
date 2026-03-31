@@ -290,6 +290,12 @@ Page({
     if (typeof this.getTabBar !== 'function') return
     const tabBar = this.getTabBar()
     if (!tabBar || typeof tabBar.setData !== 'function') return
-    tabBar.setData({ selected: 1 })
+    tabBar.setData({ selected: 1, hidden: true })
+  },
+
+  goHomeTab() {
+    wx.switchTab({
+      url: '/pages/home/home'
+    })
   }
 })

@@ -59,6 +59,6 @@ Page({
     if (typeof this.getTabBar !== 'function') return
     const tabBar = this.getTabBar()
     if (!tabBar || typeof tabBar.setData !== 'function') return
-    tabBar.setData({ selected: 0 })
+    tabBar.setData({ selected: 0, hidden: false })
   }
 })
