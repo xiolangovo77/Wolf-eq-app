@@ -121,6 +121,13 @@
 			<version>1.0.0-M6.1</version>
 		</dependency>
 
+		<!--        spring-ai-markdown-document-reader-->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-markdown-document-reader</artifactId>
+			<version>1.0.0-M6</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>

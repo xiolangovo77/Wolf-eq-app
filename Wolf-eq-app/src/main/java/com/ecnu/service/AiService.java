@@ -11,6 +11,8 @@ import com.ecnu.mapper.DialogueRecordMapper;
 import com.ecnu.mapper.EqGrowthRecordMapper;
 import com.ecnu.mapper.OpponentIdentityMapper;
 import com.ecnu.model.entity.*;
+import com.ecnu.rag.EQAppRagCustomAdvisorFactory;
+import com.ecnu.rag.QueryRewriter;
 import com.ecnu.utils.PromptReaderUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +21,7 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.BeanUtils;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
@@ -41,6 +44,15 @@ public class AiService {
 
     @Resource
     private OpponentIdentityMapper opponentIdentityMapper;
+
+    @Resource
+    private QueryRewriter queryRewriter;
+
+    @Resource
+    private VectorStore eqAppVectorStoreConfig;
+
+    // 检索不到翻译
+    private static final String CANNOT_RETRIEVAL = "灵感由于太害羞，躲起来不见人了。换个词试试？";
 
     public AiService(ChatModel dashscopeChatModel){
 
@@ -392,4 +404,49 @@ public class AiService {
 
         return eqCheckUpReport;
     }
+
+    public List<String> momentsProxyProject(String userMessage) {
+
+        // 读取检索提示词
+        String prompt = PromptReaderUtil.readPromptFile(PromptFileName.MOMENTS_PROXY_RETRIEVAL_PROMPT_TEMPLATE);
+
+        String rewriteQuery = queryRewriter.doQueryRewrite(userMessage);
+        List<String> retrievalList = chatClient
+                .prompt()
+                .system(prompt)
+                .user("用户问题：" + rewriteQuery + "\n"
+                        + "注意：需要保留该问题用于理解语境，但本步骤禁止按问题筛选，"
+                        + "必须完整返回context中检索到的所有文案原文。")
+                // 自定义文档检索
+                .advisors(EQAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(eqAppVectorStoreConfig))
+                .call()
+                .entity(new ParameterizedTypeReference<List<String>>() {});
+        log.info("retrievalList:{}",retrievalList);
+
+        if(retrievalList == null || retrievalList.isEmpty() || retrievalList.getFirst().equals(CANNOT_RETRIEVAL)){
+            return retrievalList;
+        }
+
+        // 读取生成提示词
+        String template = PromptReaderUtil.readPromptFile(PromptFileName.MOMENTS_PROXY_GENERATION_PROMPT_TEMPLATE);
+
+        // 创建模板对象
+        PromptTemplate promptTemplate = new PromptTemplate(template);
+
+        // 准备变量映射
+        Map<String, Object> params = new HashMap<>();
+        params.put("retrievalList", retrievalList.toString());
+        params.put("userMessage", rewriteQuery);
+
+        // 填充模板
+        prompt = promptTemplate.render(params);
+
+        List<String> generationList = chatClient
+                .prompt(prompt)
+                .call()
+                .entity(new ParameterizedTypeReference<List<String>>() {});
+
+        return generationList;
+    }
+
 }

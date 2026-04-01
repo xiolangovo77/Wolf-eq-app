@@ -103,6 +103,11 @@ page {
   color: rgba(255, 255, 255, 0.84);
 }
 
+.msg.user .msg-content {
+  width: 100%;
+  text-align: left;
+}
+
 .msg.npc {
   background: #f7f9ff;
   color: #2d3c6e;

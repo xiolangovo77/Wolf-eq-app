@@ -18,4 +18,10 @@ public class PromptFileName {
 
     // 沙盘情商检查报告提示词
     public static final String SAND_TABLE_EQ_CHECK_UP_PROMPT_TEMPLATE = "SandTableEQCheckUpPrompt.txt";
+
+    // 朋友圈嘴替检索提示词
+    public static final String MOMENTS_PROXY_RETRIEVAL_PROMPT_TEMPLATE = "MomentsProxyRetrievalPrompt.txt";
+
+    // 朋友圈嘴替生成提示词
+    public static final String MOMENTS_PROXY_GENERATION_PROMPT_TEMPLATE = "MomentsProxyGenerationPrompt.txt";
 }

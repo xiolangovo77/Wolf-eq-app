@@ -23,15 +23,26 @@
 .range-value {
   min-width: 220rpx;
   height: 72rpx;
-  line-height: 72rpx;
+  line-height: 1;
   padding: 0 24rpx;
   border-radius: 36rpx;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
   font-size: 28rpx;
   font-weight: 600;
   color: #ffffff;
   background: linear-gradient(135deg, var(--light-pink), var(--primary-pink));
   box-shadow: 0 8rpx 20rpx rgba(255, 105, 180, 0.25);
+}
+
+.range-arrow {
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid #ffffff;
+  border-bottom: 3rpx solid #ffffff;
+  transform: rotate(45deg) translateY(-2rpx);
 }
 
 /* --- 列表与气泡样式 --- */

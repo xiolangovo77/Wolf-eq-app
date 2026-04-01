@@ -11,6 +11,8 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/user/ai")
 @Slf4j
@@ -87,5 +89,17 @@ public class AiController {
         log.info("sandTableChatAI:{}", sandTableUserMessage);
         dialogueRecordService.insertUserMessage(sandTableUserMessage);
         return Result.success();
+    }
+
+    // MomentsProxy
+    /**
+     * 朋友圈嘴替
+     */
+    @GetMapping("/momentsproxy")
+    @Operation(summary = "朋友圈嘴替")
+    public Result<List<String>> momentsProxy(String UserMessage){
+        log.info("momentsProxy:{}", UserMessage);
+        List<String> answer = aiService.momentsProxyProject(UserMessage);
+        return Result.success(answer);
     }
 }

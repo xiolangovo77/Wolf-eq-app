@@ -4,7 +4,10 @@
     <view class="range-picker-row">
       <text class="item-label">统计范围</text>
       <picker class="range-picker" mode="selector" range="{{rangeLabels}}" value="{{rangeIndex}}" bindchange="onRangePickerChange">
-        <view class="range-value">{{rangeLabels[rangeIndex]}} ⌄</view>
+        <view class="range-value">
+          <text>{{rangeLabels[rangeIndex]}}</text>
+          <view class="range-arrow"></view>
+        </view>
       </picker>
     </view>
   </view>
