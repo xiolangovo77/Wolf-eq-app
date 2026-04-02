@@ -2,6 +2,7 @@ package com.ecnu.service;
 
 import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.ecnu.advisor.MyLoggerAdvisor;
+import com.ecnu.chatmemory.EQCoachChatMemory;
 import com.ecnu.constant.DefaultValue;
 import com.ecnu.constant.ModuleTypeConstants;
 import com.ecnu.constant.PromptFileName;
@@ -10,6 +11,7 @@ import com.ecnu.context.BaseContext;
 import com.ecnu.mapper.DialogueRecordMapper;
 import com.ecnu.mapper.EqGrowthRecordMapper;
 import com.ecnu.mapper.OpponentIdentityMapper;
+import com.ecnu.model.dto.EQCoachDTO;
 import com.ecnu.model.entity.*;
 import com.ecnu.rag.EQAppRagCustomAdvisorFactory;
 import com.ecnu.rag.QueryRewriter;
@@ -18,6 +20,7 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -29,6 +32,9 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static org.springframework.ai.chat.client.advisor.AbstractChatMemoryAdvisor.CHAT_MEMORY_CONVERSATION_ID_KEY;
+import static org.springframework.ai.chat.client.advisor.AbstractChatMemoryAdvisor.CHAT_MEMORY_RETRIEVE_SIZE_KEY;
 
 @Slf4j
 @Service
@@ -50,6 +56,9 @@ public class AiService {
 
     @Resource
     private VectorStore eqAppVectorStoreConfig;
+
+    @Resource
+    private EQCoachChatMemory eqCoachChatMemory;
 
     // 检索不到翻译
     private static final String CANNOT_RETRIEVAL = "灵感由于太害羞，躲起来不见人了。换个词试试？";
@@ -453,4 +462,24 @@ public class AiService {
         return generationList;
     }
 
+    public String EqCoachProject(EQCoachDTO eqCoachDTO) {
+        if(StringUtils.isBlank(eqCoachDTO.getContent())){
+            throw new RuntimeException("输入不能为空！");
+        }
+
+        // 读取系统提示词
+        String systemPrompt = PromptReaderUtil.readPromptFile(PromptFileName.EQ_COACH_PROJECT_PROMPT_TEMPLATE);
+
+        String content = chatClient
+                .prompt()
+                .system(systemPrompt)
+                .advisors(new MessageChatMemoryAdvisor(eqCoachChatMemory))
+                .advisors(spec -> spec.param(CHAT_MEMORY_CONVERSATION_ID_KEY, eqCoachDTO.getConversationId())
+                                .param(CHAT_MEMORY_RETRIEVE_SIZE_KEY, 10))
+                .user(eqCoachDTO.getContent())
+                .call()
+                .content();
+        log.info("content:{}",content);
+        return content;
+    }
 }

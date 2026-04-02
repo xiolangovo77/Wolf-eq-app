@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.ecnu.mapper.MessageMapper">
+
+    <insert id="insert">
+        INSERT INTO message(user_id, is_deleted, create_time, update_time, content, role, chat_type, conversation_id)
+        VALUES (#{userId}, #{isDeleted}, #{createTime}, #{updateTime}, #{content}, #{role}, #{chatType}, #{conversationId})
+    </insert>
+
+    <select id="getById" resultType="com.ecnu.model.entity.Message">
+        SELECT id, user_id, is_deleted, create_time, update_time, content, role, chat_type, conversation_id
+        FROM message
+        WHERE id = #{id}
+          AND user_id = #{userId}
+          AND is_deleted = 0
+    </select>
+
+    <select id="listByUserIdAndChatType" resultType="com.ecnu.model.entity.Message">
+        SELECT id, user_id, is_deleted, create_time, update_time, content, role, chat_type, conversation_id
+        FROM message
+        WHERE user_id = #{userId}
+          AND chat_type = #{chatType}
+          AND is_deleted = 0
+        ORDER BY id DESC
+    </select>
+
+    <select id="listByUserIdAndChatTypeAndConversationId" resultType="com.ecnu.model.entity.Message">
+        SELECT id, user_id, is_deleted, create_time, update_time, content, role, chat_type, conversation_id
+        FROM message
+        WHERE user_id = #{userId}
+          AND chat_type = #{chatType}
+          AND conversation_id = #{conversationId}
+          AND is_deleted = 0
+        ORDER BY id DESC
+    </select>
+
+    <update id="deleteById">
+        UPDATE message
+        SET is_deleted = 1,
+            update_time = NOW()
+        WHERE id = #{id}
+          AND user_id = #{userId}
+          AND is_deleted = 0
+    </update>
+
+    <update id="deleteByConversationId">
+        UPDATE message
+        SET is_deleted = 1,
+            update_time = NOW()
+        WHERE user_id = #{userId}
+          AND chat_type = #{chatType}
+          AND conversation_id = #{conversationId}
+          AND is_deleted = 0
+    </update>
+
+</mapper>

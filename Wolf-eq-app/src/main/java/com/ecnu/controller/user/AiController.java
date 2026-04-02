@@ -1,5 +1,6 @@
 package com.ecnu.controller.user;
 
+import com.ecnu.model.dto.EQCoachDTO;
 import com.ecnu.model.dto.MomentsProxyDTO;
 import com.ecnu.model.dto.SandTableUserMessage;
 import com.ecnu.model.entity.*;
@@ -101,6 +102,17 @@ public class AiController {
         String userMessage = momentsProxyDTO.getUserMessage();
         log.info("momentsProxy:{}", userMessage);
         List<String> answer = aiService.momentsProxyProject(userMessage);
+        return Result.success(answer);
+    }
+
+    /**
+     * 情商教练
+     */
+    @PostMapping("/eqcoach")
+    @Operation(summary = "情商教练")
+    public Result<String> EQCoach(@RequestBody EQCoachDTO eqCoachDTO) {
+        log.info("EQCoach:{}", eqCoachDTO);
+        String answer = aiService.EqCoachProject(eqCoachDTO);
         return Result.success(answer);
     }
 }

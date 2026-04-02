@@ -24,4 +24,7 @@ public class PromptFileName {
 
     // 朋友圈嘴替生成提示词
     public static final String MOMENTS_PROXY_GENERATION_PROMPT_TEMPLATE = "MomentsProxyGenerationPrompt.txt";
+
+    // 情商教练提示词
+    public static final String EQ_COACH_PROJECT_PROMPT_TEMPLATE = "EqCoachProjectPrompt.txt";
 }
