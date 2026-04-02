@@ -6,7 +6,8 @@
     "pages/diagnosis/form",
     "pages/report/detail",
     "pages/sandbox/setup",
-    "pages/sandbox/chat"
+    "pages/sandbox/chat",
+    "pages/moments/form"
   ],
   "tabBar": {
     "custom": true,

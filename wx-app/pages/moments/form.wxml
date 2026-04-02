@@ -1,0 +1,33 @@
+<scroll-view class="page" scroll-y="true">
+  <view class="card">
+    <view class="hero">
+      <view class="hero-action-row">
+        <text class="hero-badge">MOMENTS MODE</text>
+      </view>
+      <view class="hero-content">
+        <text class="hero-title">朋友圈嘴替 · 文案生成</text>
+        <text class="hero-desc">说说心情、场景或想表达的态度，一键生成多条可发朋友圈的文案。</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">想发什么 / 什么心情</text>
+      <textarea class="textarea textarea-compact" style="height: 200rpx; min-height: 200rpx;" placeholder="例如：周末加班但项目上线了，想低调晒一下又不想太装" value="{{userMessage}}" data-key="userMessage" bindinput="onInput" />
+    </view>
+
+    <button class="submit-btn" loading="{{loading}}" bindtap="onSubmit">生成文案</button>
+
+    <view class="empty-retrieval" wx:if="{{emptyRetrievalTip}}">
+      <text class="empty-retrieval-label">提示</text>
+      <text class="empty-retrieval-text">{{emptyRetrievalTip}}</text>
+    </view>
+
+    <view class="result-block" wx:if="{{suggestions.length}}">
+      <text class="label result-label">生成结果</text>
+      <view class="suggestion-card" wx:for="{{suggestions}}" wx:key="index">
+        <text class="suggestion-text">{{item}}</text>
+        <button class="copy-btn" size="mini" data-index="{{index}}" bindtap="onCopy">复制</button>
+      </view>
+    </view>
+  </view>
+</scroll-view>

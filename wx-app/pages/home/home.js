@@ -35,6 +35,12 @@ Page({
     })
   },
 
+  goMoments() {
+    wx.navigateTo({
+      url: '/pages/moments/form'
+    })
+  },
+
   onLogout() {
     this.setData({ showAvatarMenu: false })
     wx.removeStorageSync('token')

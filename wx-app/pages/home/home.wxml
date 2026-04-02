@@ -33,6 +33,14 @@
       </view>
       <view class="card-decoration"></view>
     </view>
+
+    <view class="entry-card violet-theme flex-col" bindtap="goMoments">
+      <view class="card-content flex-col">
+        <text class="entry-title">朋友圈嘴替</text>
+        <text class="entry-subtitle">输入心情，生成多条朋友圈文案</text>
+      </view>
+      <view class="card-decoration"></view>
+    </view>
   </view>
 
 </scroll-view>

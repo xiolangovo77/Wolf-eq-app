@@ -1,5 +1,6 @@
 package com.ecnu.controller.user;
 
+import com.ecnu.model.dto.MomentsProxyDTO;
 import com.ecnu.model.dto.SandTableUserMessage;
 import com.ecnu.model.entity.*;
 import com.ecnu.result.Result;
@@ -91,15 +92,15 @@ public class AiController {
         return Result.success();
     }
 
-    // MomentsProxy
     /**
      * 朋友圈嘴替
      */
-    @GetMapping("/momentsproxy")
+    @PostMapping("/momentsproxy")
     @Operation(summary = "朋友圈嘴替")
-    public Result<List<String>> momentsProxy(String UserMessage){
-        log.info("momentsProxy:{}", UserMessage);
-        List<String> answer = aiService.momentsProxyProject(UserMessage);
+    public Result<List<String>> momentsProxyPost(@RequestBody MomentsProxyDTO momentsProxyDTO) {
+        String userMessage = momentsProxyDTO.getUserMessage();
+        log.info("momentsProxy:{}", userMessage);
+        List<String> answer = aiService.momentsProxyProject(userMessage);
         return Result.success(answer);
     }
 }

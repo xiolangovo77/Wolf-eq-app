@@ -123,6 +123,10 @@
   background: linear-gradient(135deg, #8bc1ff, #5c93ff);
 }
 
+.violet-theme {
+  background: linear-gradient(135deg, #b8a9ff, #7b8cff);
+}
+
 .card-content {
   z-index: 2;
 }

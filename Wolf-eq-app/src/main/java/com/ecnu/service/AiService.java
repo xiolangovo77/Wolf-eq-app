@@ -407,6 +407,10 @@ public class AiService {
 
     public List<String> momentsProxyProject(String userMessage) {
 
+        if(StringUtils.isBlank(userMessage)){
+            throw new RuntimeException("输入不能为空！");
+        }
+
         // 读取检索提示词
         String prompt = PromptReaderUtil.readPromptFile(PromptFileName.MOMENTS_PROXY_RETRIEVAL_PROMPT_TEMPLATE);
 
