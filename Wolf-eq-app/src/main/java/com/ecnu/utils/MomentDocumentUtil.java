@@ -62,7 +62,7 @@ public final class MomentDocumentUtil {
         return metadata;
     }
 
-    private static String buildDocumentId(Long momentId) {
+    public static String buildDocumentId(Long momentId) {
         return UUID.nameUUIDFromBytes(("moment-" + momentId).getBytes(StandardCharsets.UTF_8)).toString();
     }
 }

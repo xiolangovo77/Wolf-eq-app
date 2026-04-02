@@ -27,7 +27,7 @@ public class MomentSyncTask {
     @Resource
     private VectorStore vectorStore;
 
-    @Scheduled(cron = "0 0 0 * * ?")
+    @Scheduled(cron = "0 * * * * ?")
     public void syncMomentsToVectorStore() {
         List<Moment> notSyncedMoments = momentService.listBySyncStatus(SyncStatusConstants.NOT_SYNCED);
         if (notSyncedMoments == null || notSyncedMoments.isEmpty()) {
