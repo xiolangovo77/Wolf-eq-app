@@ -3,6 +3,7 @@ package com.ecnu.service;
 import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.ecnu.advisor.MyLoggerAdvisor;
 import com.ecnu.chatmemory.EQCoachChatMemory;
+import com.ecnu.constant.ChatType;
 import com.ecnu.constant.DefaultValue;
 import com.ecnu.constant.ModuleTypeConstants;
 import com.ecnu.constant.PromptFileName;
@@ -61,6 +62,9 @@ public class AiService {
 
     @Resource
     private EQCoachChatMemory eqCoachChatMemory;
+
+    @Resource
+    private ChatRoomService chatRoomService;
 
     @Resource
     private ToolCallback[] allTools;
@@ -486,6 +490,10 @@ public class AiService {
                 .call()
                 .content();
         log.info("content:{}",content);
+        if (StringUtils.isNotBlank(eqCoachDTO.getConversationId())) {
+            chatRoomService.updateLastMessageTime(BaseContext.getCurrentId(), ChatType.EQ_COACH,
+                    eqCoachDTO.getConversationId().trim());
+        }
         return content;
     }
 }

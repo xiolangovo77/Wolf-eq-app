@@ -8,6 +8,7 @@
     <file url="file://$PROJECT_DIR$/sql/mysql/add_moment_data.sql" dialect="MySQL" />
     <file url="file://$PROJECT_DIR$/sql/mysql/init_database.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/mysql/modify_dialogue_record_record_id_default.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_chat_room.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/postgres/add_dialogue_record_chat_room_id.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/postgres/add_identity.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/sql/postgres/add_identity_100.sql" dialect="PostgreSQL" />
