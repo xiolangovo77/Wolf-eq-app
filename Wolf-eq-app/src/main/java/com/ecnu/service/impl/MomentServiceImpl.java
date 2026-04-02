@@ -22,6 +22,11 @@ public class MomentServiceImpl implements MomentService {
     }
 
     @Override
+    public List<Moment> listBySyncStatus(Integer syncStatus) {
+        return momentMapper.listBySyncStatus(syncStatus);
+    }
+
+    @Override
     public Moment getById(Long id) {
         return momentMapper.getById(id);
     }
@@ -36,6 +41,14 @@ public class MomentServiceImpl implements MomentService {
     @Override
     public void update(Moment moment) {
         momentMapper.update(moment);
+    }
+
+    @Override
+    public void updateSyncStatusByIds(List<Long> ids, Integer syncStatus) {
+        if (ids == null || ids.isEmpty() || syncStatus == null) {
+            return;
+        }
+        momentMapper.updateSyncStatusByIds(ids, syncStatus);
     }
 
     @Override

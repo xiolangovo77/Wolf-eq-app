@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
-    <file url="file://$PROJECT_DIR$/sql/add_dialogue_record_chat_room_id.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/add_identity.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/add_identity_100.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/add_moment.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/add_moment_data.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/init_database.sql" dialect="MySQL" />
-    <file url="file://$PROJECT_DIR$/sql/modify_dialogue_record_record_id_default.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/add_dialogue_record_chat_room_id.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/add_identity.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/add_identity_100.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/add_moment.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/add_moment_data.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/init_database.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/mysql/modify_dialogue_record_record_id_default.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_dialogue_record_chat_room_id.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_identity.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_identity_100.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_moment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/add_moment_data.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/init_database.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/sql/postgres/modify_dialogue_record_record_id_default.sql" dialect="PostgreSQL" />
   </component>
 </project>

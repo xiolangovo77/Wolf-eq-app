@@ -8,9 +8,11 @@ import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @Slf4j
@@ -66,6 +68,6 @@ class EQAppDatabaseLoader {
     }
 
     private String buildDocumentId(Long momentId) {
-        return "moment-" + momentId;
+        return UUID.nameUUIDFromBytes(("moment-" + momentId).getBytes(StandardCharsets.UTF_8)).toString();
     }
 }

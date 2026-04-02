@@ -4,11 +4,17 @@ spring:
   profiles:
     active: dev
   datasource:
-    driver-class-name: ${wolf-eq-app.datasource.driver-class-name}
-    url: jdbc:mysql://${wolf-eq-app.datasource.host}:${wolf-eq-app.datasource.port}/${wolf-eq-app.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+    url: ${wolf-eq-app.datasource.url}
     username: ${wolf-eq-app.datasource.username}
     password: ${wolf-eq-app.datasource.password}
   ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
     dashscope:
       api-key: ${wolf-eq-app.ai.dashscope.api-key}
       chat:
