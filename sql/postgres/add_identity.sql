@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS opponent_identity (
+    id BIGSERIAL PRIMARY KEY,
+    identity VARCHAR(50) NOT NULL,
+    is_deleted SMALLINT DEFAULT 0,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE opponent_identity IS '对方身份字典表';

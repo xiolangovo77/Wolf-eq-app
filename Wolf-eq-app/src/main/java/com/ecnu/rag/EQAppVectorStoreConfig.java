@@ -18,16 +18,20 @@ public class EQAppVectorStoreConfig {
 
     @Resource
     private MyKeywordEnricher myKeywordEnricher;
+
+    @Resource
+    private  EQAppDatabaseLoader eqAppDatabaseLoader;
     
     @Bean
     VectorStore eqAppVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
         SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel)
                 .build();
         // 加载文档
-        List<Document> documents = eqAppDocumentLoader.loadMarkdowns();
+//        List<Document> documents = eqAppDocumentLoader.loadMarkdowns();
+        List<Document> documents = eqAppDatabaseLoader.loadFromDatabase();
 
         // 使用元数据增强器
-        List<Document> enrichDocuments = myKeywordEnricher.enrichDocuments(documents);
+//        List<Document> enrichDocuments = myKeywordEnricher.enrichDocuments(documents);
 
         simpleVectorStore.add(documents);
         return simpleVectorStore;
