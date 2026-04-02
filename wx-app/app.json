@@ -7,7 +7,9 @@
     "pages/report/detail",
     "pages/sandbox/setup",
     "pages/sandbox/chat",
-    "pages/moments/form"
+    "pages/moments/form",
+    "pages/eqcoach/list",
+    "pages/eqcoach/chat"
   ],
   "tabBar": {
     "custom": true,

@@ -41,6 +41,14 @@
       </view>
       <view class="card-decoration"></view>
     </view>
+
+    <view class="entry-card red-theme flex-col" bindtap="goEqCoach">
+      <view class="card-content flex-col">
+        <text class="entry-title">情商大师</text>
+        <text class="entry-subtitle">多会话情商教练，随时追问沟通难题</text>
+      </view>
+      <view class="card-decoration"></view>
+    </view>
   </view>
 
 </scroll-view>

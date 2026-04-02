@@ -41,6 +41,12 @@ Page({
     })
   },
 
+  goEqCoach() {
+    wx.navigateTo({
+      url: '/pages/eqcoach/list'
+    })
+  },
+
   onLogout() {
     this.setData({ showAvatarMenu: false })
     wx.removeStorageSync('token')

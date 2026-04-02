@@ -127,6 +127,10 @@
   background: linear-gradient(135deg, #b8a9ff, #7b8cff);
 }
 
+.red-theme {
+  background: linear-gradient(135deg, #ff8787, #e03131);
+}
+
 .card-content {
   z-index: 2;
 }

@@ -35,7 +35,7 @@
         WHERE user_id = #{userId}
           AND chat_type = #{chatType}
           AND is_deleted = 0
-        ORDER BY last_message_time DESC NULLS LAST, id DESC
+        ORDER BY COALESCE(last_message_time, create_time) DESC, id DESC
     </select>
 
     <update id="updateTitle">
