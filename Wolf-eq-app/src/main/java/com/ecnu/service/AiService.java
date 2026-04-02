@@ -15,6 +15,7 @@ import com.ecnu.model.dto.EQCoachDTO;
 import com.ecnu.model.entity.*;
 import com.ecnu.rag.EQAppRagCustomAdvisorFactory;
 import com.ecnu.rag.QueryRewriter;
+import com.ecnu.tools.ToolRegistration;
 import com.ecnu.utils.PromptReaderUtil;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +25,7 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.BeanUtils;
 import org.springframework.core.ParameterizedTypeReference;
@@ -59,6 +61,9 @@ public class AiService {
 
     @Resource
     private EQCoachChatMemory eqCoachChatMemory;
+
+    @Resource
+    private ToolCallback[] allTools;
 
     // 检索不到翻译
     private static final String CANNOT_RETRIEVAL = "灵感由于太害羞，躲起来不见人了。换个词试试？";
@@ -477,6 +482,7 @@ public class AiService {
                 .advisors(spec -> spec.param(CHAT_MEMORY_CONVERSATION_ID_KEY, eqCoachDTO.getConversationId())
                                 .param(CHAT_MEMORY_RETRIEVE_SIZE_KEY, 10))
                 .user(eqCoachDTO.getContent())
+                .tools(allTools)
                 .call()
                 .content();
         log.info("content:{}",content);
