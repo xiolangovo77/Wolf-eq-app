@@ -9,6 +9,7 @@ import com.ecnu.constant.ModuleTypeConstants;
 import com.ecnu.constant.PromptFileName;
 import com.ecnu.constant.SandTableMessageRole;
 import com.ecnu.context.BaseContext;
+import com.ecnu.manus.DateManus;
 import com.ecnu.mapper.DialogueRecordMapper;
 import com.ecnu.mapper.EqGrowthRecordMapper;
 import com.ecnu.mapper.OpponentIdentityMapper;
@@ -27,10 +28,12 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.BeanUtils;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 import java.util.HashMap;
 import java.util.List;
@@ -68,6 +71,12 @@ public class AiService {
 
     @Resource
     private ToolCallback[] allTools;
+
+    @Resource
+    private ToolCallbackProvider toolCallbackProvider;
+
+    @Resource
+    private ChatModel dashScopeChatModel;
 
     // 检索不到翻译
     private static final String CANNOT_RETRIEVAL = "灵感由于太害羞，躲起来不见人了。换个词试试？";
@@ -495,5 +504,13 @@ public class AiService {
                     eqCoachDTO.getConversationId().trim());
         }
         return content;
+    }
+
+    /**
+     * 约会特工
+     */
+    public String DateManusProject(String userMessage) {
+        DateManus dateManus = new DateManus(allTools, dashScopeChatModel, toolCallbackProvider);
+        return dateManus.run(userMessage);
     }
 }

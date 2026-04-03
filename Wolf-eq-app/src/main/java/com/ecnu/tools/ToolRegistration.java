@@ -12,11 +12,19 @@ public class ToolRegistration {
     @Resource
     private EqGrowthRecordMapper eqGrowthRecordMapper;
 
+    @Resource
+    private CurrentDateTimeTool currentDateTimeTool;
+
+    @Resource
+    private TerminateTool terminateTool;
     @Bean
     public ToolCallback[] allTools() {
         EqCoachUserDataTools eqCoachUserDataTools = new EqCoachUserDataTools(eqGrowthRecordMapper);
+
         return ToolCallbacks.from(
-                eqCoachUserDataTools
+                eqCoachUserDataTools,
+                currentDateTimeTool,
+                terminateTool
         );
     }
 }

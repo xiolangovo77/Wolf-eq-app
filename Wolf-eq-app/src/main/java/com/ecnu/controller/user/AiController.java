@@ -11,7 +11,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import reactor.core.publisher.Flux;
 
 import java.util.List;
 
@@ -113,6 +115,17 @@ public class AiController {
     public Result<String> EQCoach(@RequestBody EQCoachDTO eqCoachDTO) {
         log.info("EQCoach:{}", eqCoachDTO);
         String answer = aiService.EqCoachProject(eqCoachDTO);
+        return Result.success(answer);
+    }
+
+    /**
+     * 约会特工
+     */
+    @PostMapping(value = "/datemanus")
+    @Operation(summary = "约会特工")
+    public Result<String> DateManus(@RequestBody String userMessage) {
+        log.info("DateManus:{}", userMessage);
+        String answer = aiService.DateManusProject(userMessage);
         return Result.success(answer);
     }
 }
