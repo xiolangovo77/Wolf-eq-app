@@ -7,24 +7,32 @@
   </view>
 
   <scroll-view
+    id="chat-scroll"
     class="chat-list"
-    scroll-y="true"
-    scroll-into-view="{{scrollIntoView}}"
-    scroll-with-animation="true"
+    scroll-y="{{true}}"
+    scroll-top="{{scrollTop}}"
+    scroll-with-animation="{{false}}"
   >
-    <view wx:if="{{!messages.length}}" class="empty-chat">
-      <text>输入你的处境或问题，教练会结合上下文回复。</text>
+    <view id="chat-inner" class="chat-inner">
+      <view wx:if="{{syncingHistory}}" class="sync-hint">
+        <text>正在同步历史记录…</text>
+      </view>
+      <view wx:if="{{!syncingHistory && !messages.length}}" class="empty-chat">
+        <text>输入你的处境或问题，教练会结合上下文回复。</text>
+      </view>
+      <block wx:if="{{messages.length}}">
+        <view
+          wx:for="{{messages}}"
+          wx:key="index"
+          id="msg-{{index}}"
+          class="msg {{item.role === 'user' ? 'user' : 'coach'}}"
+        >
+          <text class="msg-role">{{item.role === 'user' ? '你' : '教练'}}</text>
+          <text class="msg-content">{{item.content}}</text>
+        </view>
+        <view id="msg-bottom" class="msg-anchor"></view>
+      </block>
     </view>
-    <view
-      wx:for="{{messages}}"
-      wx:key="index"
-      id="msg-{{index}}"
-      class="msg {{item.role === 'user' ? 'user' : 'coach'}}"
-    >
-      <text class="msg-role">{{item.role === 'user' ? '你' : '教练'}}</text>
-      <text class="msg-content">{{item.content}}</text>
-    </view>
-    <view id="msg-bottom" class="msg-anchor"></view>
   </scroll-view>
 
   <view class="composer">

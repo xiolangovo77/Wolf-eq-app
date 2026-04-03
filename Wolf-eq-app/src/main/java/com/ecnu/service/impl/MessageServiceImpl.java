@@ -8,6 +8,7 @@ import com.ecnu.service.MessageService;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -47,5 +48,20 @@ public class MessageServiceImpl implements MessageService {
             chatType = ChatType.EQ_COACH;
         }
         return messageMapper.listByUserIdAndChatType(BaseContext.getCurrentId(), chatType);
+    }
+
+    @Override
+    public List<Message> listByConversationId(Integer chatType, String conversationId) {
+        if (chatType == null) {
+            chatType = ChatType.EQ_COACH;
+        }
+        List<Message> list = messageMapper.listByUserIdAndChatTypeAndConversationId(
+                BaseContext.getCurrentId(), chatType, conversationId
+        );
+        if (list == null || list.isEmpty()) {
+            return List.of();
+        }
+        Collections.reverse(list);
+        return list;
     }
 }

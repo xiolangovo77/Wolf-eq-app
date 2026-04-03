@@ -13,4 +13,6 @@ public interface MessageService {
     Message getById(Long id);
 
     List<Message> listByChatType(Integer chatType);
+
+    List<Message> listByConversationId(Integer chatType, String conversationId);
 }

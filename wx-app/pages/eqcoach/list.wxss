@@ -94,6 +94,7 @@ page {
   color: #8b2942;
   margin-bottom: 16rpx;
   padding-left: 4rpx;
+  min-height: 40rpx;
 }
 
 .empty-hint {

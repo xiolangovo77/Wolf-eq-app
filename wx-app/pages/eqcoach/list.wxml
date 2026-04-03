@@ -12,7 +12,9 @@
 
     <button class="submit-btn" loading="{{creating}}" bindtap="onCreateRoom">新建会话</button>
 
-    <view class="section-title" wx:if="{{rooms.length}}">我的会话</view>
+    <view class="section-title" wx:if="{{loading || rooms.length}}">
+      {{loading ? '正在加载会话...' : '我的会话'}}
+    </view>
     <view class="empty-hint" wx:if="{{!loading && !rooms.length}}">
       <text>暂无会话，点击上方按钮开始</text>
     </view>
