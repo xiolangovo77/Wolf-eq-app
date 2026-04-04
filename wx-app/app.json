@@ -9,7 +9,9 @@
     "pages/sandbox/chat",
     "pages/moments/form",
     "pages/eqcoach/list",
-    "pages/eqcoach/chat"
+    "pages/eqcoach/chat",
+    "pages/datemanus/index",
+    "pages/datemanus/chat"
   ],
   "tabBar": {
     "custom": true,

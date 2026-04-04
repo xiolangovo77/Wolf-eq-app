@@ -49,6 +49,14 @@
       </view>
       <view class="card-decoration"></view>
     </view>
+
+    <view class="entry-card yellow-theme flex-col" bindtap="goDateManus">
+      <view class="card-content flex-col">
+        <text class="entry-title">约会特工</text>
+        <text class="entry-subtitle">输入约会信息，帮你规划一份完美的方案</text>
+      </view>
+      <view class="card-decoration"></view>
+    </view>
   </view>
 
 </scroll-view>

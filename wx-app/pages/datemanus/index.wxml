@@ -1,0 +1,15 @@
+<scroll-view class="page" scroll-y="true">
+  <view class="card">
+    <view class="hero">
+      <view class="hero-action-row">
+        <text class="hero-badge">DATE MANUS</text>
+      </view>
+      <view class="hero-content">
+        <text class="hero-title">约会特工 · 约会规划</text>
+        <text class="hero-desc">帮你把一次约会从想法落成安排：尽量说明时间、地点、关系阶段或对方身份、喜好/禁忌和预算，会结合路线与天气等工具信息出方案。</text>
+      </view>
+    </view>
+
+    <button class="submit-btn" bindtap="onEnterChat">进入会话</button>
+  </view>
+</scroll-view>

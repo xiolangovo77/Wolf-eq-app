@@ -47,6 +47,12 @@ Page({
     })
   },
 
+  goDateManus() {
+    wx.navigateTo({
+      url: '/pages/datemanus/index'
+    })
+  },
+
   onLogout() {
     this.setData({ showAvatarMenu: false })
     wx.removeStorageSync('token')
