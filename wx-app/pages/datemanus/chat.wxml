@@ -3,7 +3,7 @@
     <view class="hero-action-row">
       <text class="hero-badge">DATE MANUS</text>
     </view>
-    <text class="hero-line">把时间、地点、人物和预算说具体，方便生成完整约会规划。</text>
+    <text class="hero-line">把时间、地点、人物、要求和预算说具体，方便生成完整约会规划。</text>
   </view>
 
   <scroll-view
@@ -38,7 +38,7 @@
         class="input"
         auto-height
         maxlength="4000"
-        placeholder="[时间] + [地点] + [对方身份] + [要求] + [预算]"
+        placeholder="请输入你的约会信息吧~"
         disabled="{{sending}}"
         value="{{inputText}}"
         bindinput="onInput"
