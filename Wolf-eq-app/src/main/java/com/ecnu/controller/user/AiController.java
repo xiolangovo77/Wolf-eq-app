@@ -128,4 +128,14 @@ public class AiController {
         String answer = aiService.DateManusProject(userMessage);
         return Result.success(answer);
     }
+
+    /**
+     * 约会特工（流式）
+     */
+    @PostMapping(value = "/datemanus/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @Operation(summary = "约会特工（流式）")
+    public Flux<String> DateManusStream(@RequestBody String userMessage) {
+        log.info("DateManusStream:{}", userMessage);
+        return aiService.DateManusProjectStream(userMessage);
+    }
 }

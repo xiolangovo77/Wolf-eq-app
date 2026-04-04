@@ -513,4 +513,12 @@ public class AiService {
         DateManus dateManus = new DateManus(allTools, dashScopeChatModel, toolCallbackProvider);
         return dateManus.run(userMessage);
     }
+
+    /**
+     * 约会特工（流式）
+     */
+    public Flux<String> DateManusProjectStream(String userMessage) {
+        DateManus dateManus = new DateManus(allTools, dashScopeChatModel, toolCallbackProvider);
+        return dateManus.runStream(userMessage);
+    }
 }

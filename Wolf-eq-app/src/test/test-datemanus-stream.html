@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>约会特工 · 流式测试</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 780px;
+      padding: 36px;
+      color: #e0e0e0;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-size: 0.95rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    textarea:focus {
+      border-color: #f5576c;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      margin-bottom: 22px;
+      transition: border-color .2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #f5576c;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    button {
+      padding: 12px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+
+    #btnSend {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      color: #fff;
+      flex: 1;
+    }
+
+    #btnSend:hover:not(:disabled) {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    #btnSend:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #btnClear {
+      background: rgba(255,255,255,0.08);
+      color: #ccc;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    #btnClear:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .output-title {
+      font-size: 0.85rem;
+      color: #aaa;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(245, 87, 108, 0.2);
+      color: #f5576c;
+      border: 1px solid rgba(245, 87, 108, 0.4);
+      display: none;
+    }
+
+    .badge.active { display: inline-block; animation: pulse 1.2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    #output {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 220px;
+      max-height: 480px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: #d0d0d0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .step-block {
+      border-left: 3px solid #f5576c;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      background: rgba(245, 87, 108, 0.06);
+      border-radius: 0 10px 10px 0;
+      animation: fadeIn .4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-label {
+      font-size: 0.72rem;
+      color: #f5576c;
+      font-weight: 700;
+      letter-spacing: .08em;
+      margin-bottom: 6px;
+    }
+
+    .step-content { color: #e0e0e0; }
+
+    .empty-hint {
+      text-align: center;
+      color: #555;
+      margin-top: 60px;
+      font-size: 0.88rem;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #666;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>🐺 约会特工</h1>
+  <p class="subtitle">流式 SSE 测试页面 &nbsp;·&nbsp; POST /user/ai/datemanus/stream</p>
+
+  <label>Token (authentication)</label>
+  <input type="text" id="token"
+    value="eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3NzU2NDk3MTYsInVzZXJJZCI6MX0.cDttohs1gyGFJOpl5_T7k0nO1o_-7M2VHW88PD9HcZI"
+  />
+
+  <label style="margin-bottom:6px">服务地址</label>
+  <input type="text" id="baseUrl" value="http://localhost:8080" />
+
+  <label style="margin-bottom:6px">用户输入</label>
+  <textarea id="userMessage" rows="4"
+    placeholder="例如：帮我规划一个适合在上海的周末下午约会方案，对方是一个喜欢艺术和美食的女生"
+  ></textarea>
+
+  <div class="btn-row" style="margin-top:16px">
+    <button id="btnSend" onclick="startStream()">发送请求</button>
+    <button id="btnClear" onclick="clearOutput()">清空</button>
+  </div>
+
+  <div class="output-header">
+    <span class="output-title">推理过程</span>
+    <span class="badge" id="badge">● 流式接收中</span>
+  </div>
+
+  <div id="output">
+    <div class="empty-hint">在上方输入内容，点击「发送请求」查看流式推理结果</div>
+  </div>
+
+  <div class="status-bar" id="statusBar">就绪</div>
+</div>
+
+<script>
+  let stepCount = 0;
+  let controller = null;
+
+  function clearOutput() {
+    document.getElementById('output').innerHTML =
+      '<div class="empty-hint">在上方输入内容，点击「发送请求」查看流式推理结果</div>';
+    document.getElementById('statusBar').textContent = '就绪';
+    document.getElementById('badge').classList.remove('active');
+    stepCount = 0;
+    if (controller) { controller.abort(); controller = null; }
+    document.getElementById('btnSend').disabled = false;
+  }
+
+  async function startStream() {
+    const token       = document.getElementById('token').value.trim();
+    const baseUrl     = document.getElementById('baseUrl').value.trim();
+    const userMessage = document.getElementById('userMessage').value.trim();
+
+    if (!userMessage) { alert('请输入用户消息'); return; }
+
+    // reset
+    stepCount = 0;
+    document.getElementById('output').innerHTML = '';
+    document.getElementById('badge').classList.add('active');
+    document.getElementById('btnSend').disabled = true;
+    document.getElementById('statusBar').textContent = '连接中…';
+
+    if (controller) controller.abort();
+    controller = new AbortController();
+
+    const url = `${baseUrl}/user/ai/datemanus/stream`;
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'authentication': token
+        },
+        body: JSON.stringify(userMessage),
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        appendError(`HTTP ${response.status} ${response.statusText}`);
+        done();
+        return;
+      }
+
+      document.getElementById('statusBar').textContent = '流式接收中…';
+
+      const reader  = response.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let   buffer  = '';
+
+      while (true) {
+        const { done: streamDone, value } = await reader.read();
+        if (streamDone) break;
+
+        buffer += decoder.decode(value, { stream: true });
+
+        // SSE 格式解析：按 \n\n 分割事件块
+        const parts = buffer.split('\n\n');
+        buffer = parts.pop(); // 最后一段可能不完整，留到下次
+
+        for (const part of parts) {
+          // 每行可能以 "data:" 开头
+          const lines = part.split('\n');
+          const dataLines = lines
+            .filter(l => l.startsWith('data:'))
+            .map(l => l.slice(5).trim());
+
+          const text = dataLines.join('\n');
+          if (text) appendStep(text);
+        }
+      }
+
+      // 处理剩余 buffer
+      if (buffer.trim()) {
+        const lines = buffer.split('\n');
+        const dataLines = lines
+          .filter(l => l.startsWith('data:'))
+          .map(l => l.slice(5).trim());
+        const text = dataLines.join('\n');
+        if (text) appendStep(text);
+      }
+
+      done('✅ 流式接收完成');
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        done('已取消');
+      } else {
+        appendError(err.message);
+        done('❌ 请求异常');
+      }
+    }
+  }
+
+  function appendStep(text) {
+    stepCount++;
+    const output = document.getElementById('output');
+
+    const block = document.createElement('div');
+    block.className = 'step-block';
+
+    const label = document.createElement('div');
+    label.className = 'step-label';
+    label.textContent = `STEP ${stepCount}`;
+
+    const content = document.createElement('div');
+    content.className = 'step-content';
+    content.textContent = text;
+
+    block.appendChild(label);
+    block.appendChild(content);
+    output.appendChild(block);
+    output.scrollTop = output.scrollHeight;
+
+    document.getElementById('statusBar').textContent =
+      `已收到 ${stepCount} 个步骤结果`;
+  }
+
+  function appendError(msg) {
+    const output = document.getElementById('output');
+    const el = document.createElement('div');
+    el.style.cssText = 'color:#ff6b6b;padding:10px;border-left:3px solid #ff6b6b;margin-bottom:12px;';
+    el.textContent = '❌ ' + msg;
+    output.appendChild(el);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function done(msg) {
+    document.getElementById('badge').classList.remove('active');
+    document.getElementById('btnSend').disabled = false;
+    if (msg) document.getElementById('statusBar').textContent = msg;
+    controller = null;
+  }
+</script>
+</body>
+</html>

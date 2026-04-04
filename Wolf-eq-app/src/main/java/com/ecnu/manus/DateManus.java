@@ -21,6 +21,7 @@ public class DateManus extends ToolCallAgent{
 
         String SYSTEM_PROMPT = """
         你是约会规划大师与高情商情感教练。你可调用多种工具，高效完成复杂需求。
+        分步骤思考必须输出每步思考过程。
         """;
         this.setSystemPrompt(SYSTEM_PROMPT);
 
@@ -33,7 +34,7 @@ public class DateManus extends ToolCallAgent{
                 不得与用户进行交互。若存在任何不确定情况，先做合理假设。
                 在调用terminate工具 / 函数前，需要输出完整方案，无需向用户询问新任务。
                 输出的内容不要包含任何的图片或者网址。
-                
+                分步骤思考必须输出每步思考过程。
                 请注意，输出完整方案时必须严格遵循以下格式：
                 完整方案：
                 时间：

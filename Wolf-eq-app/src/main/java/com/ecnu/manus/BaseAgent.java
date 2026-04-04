@@ -8,10 +8,9 @@ import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.MessageType;
 import org.springframework.ai.chat.messages.UserMessage;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Sinks;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -96,6 +95,59 @@ public abstract class BaseAgent {
         }finally {
             cleanup();
         }
+    }
+
+    /**
+     * 流式运行代理，分阶段推送每个 stepResult
+     *
+     * @param userPrompt 用户提示词
+     * @return 每个步骤结果的 Flux 流
+     */
+    public Flux<String> runStream(String userPrompt) {
+        if (status != AgentState.IDLE) {
+            return Flux.error(new RuntimeException("Agent不能运行，原因：当前状态不允许运行：" + status));
+        }
+        if (StringUtils.isBlank(userPrompt)) {
+            return Flux.error(new RuntimeException("Agent不能运行，原因：用户输入为空"));
+        }
+
+        Sinks.Many<String> sink = Sinks.many().unicast().onBackpressureBuffer();
+
+        CompletableFuture.runAsync(() -> {
+            status = AgentState.RUNNING;
+            messageList.add(new UserMessage(userPrompt));
+            try {
+                int resultSize = 0;
+                for (int i = 0; i < maxStep && status != AgentState.FINISHED; i++) {
+                    int stepNumber = i + 1;
+                    currentStep = stepNumber;
+                    log.info("执行步骤：{}/{}", stepNumber, maxStep);
+                    step();
+                    if (resultSize != resultList.size()) {
+                        resultSize = resultList.size();
+                        String stepResult = resultList.getLast();
+                        log.info("本轮的思考结果：{}", stepResult);
+                        sink.tryEmitNext(stepResult);
+                    }
+                    if (isStuck()) {
+                        handleStuckState();
+                    }
+                }
+                if (currentStep == maxStep) {
+                    sink.tryEmitNext("嗷呜... 本狼已经围着这个问题转了 " + maxStep + " 圈，脑容量见底啦！要不你换个简单点的问题喂我？🐺");
+                }
+                sink.tryEmitComplete();
+            } catch (Exception e) {
+                status = AgentState.ERROR;
+                log.error("Agent执行异常", e);
+                sink.tryEmitNext("嗷呜... 本狼的 CPU 刚刚干烧了，能换个姿势再问一次吗？");
+                sink.tryEmitComplete();
+            } finally {
+                cleanup();
+            }
+        });
+
+        return sink.asFlux();
     }
 
     /**
